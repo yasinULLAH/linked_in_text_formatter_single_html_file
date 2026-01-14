@@ -53,6 +53,18 @@ if (workbox) {
         "revision": "05bdb783ee6514c8c072e47680af8ff7"
     },
     {
+        "url": "Advanced LinkedIn Formatter (1).docx",
+        "revision": "0f79449e7236de5e2a69d9726c000d5e"
+    },
+    {
+        "url": "Advanced LinkedIn Formatter.docx",
+        "revision": "192b013681453fb9e72320d1f5c708a0"
+    },
+    {
+        "url": "Advanced LinkedIn Formatter.pdf",
+        "revision": "e270b40db6d8b4b642d5fccf05c80813"
+    },
+    {
         "url": "build pwa make html app offline and installable yasin best working re-run this for updates best for html only.py",
         "revision": "912a9d55d74613b8f4f07180d0df1fd3"
     },
@@ -65,12 +77,20 @@ if (workbox) {
         "revision": "704b643820a12da3c5569001ef2df08d"
     },
     {
+        "url": "Copy of readme.md",
+        "revision": "819466aa9027d4df796b3c057af21d22"
+    },
+    {
         "url": "index.html",
-        "revision": "f8b345b78e4ef362452d62514e3db387"
+        "revision": "8a324d710a53fff21a2d78ab13dd9fa5"
     },
     {
         "url": "linkedin-formatter-backup-2025-09-29.json",
         "revision": "55f20e38f1fc03ddbbedcea7965f222c"
+    },
+    {
+        "url": "linkedin-formatter-backup-2025-11-19.json",
+        "revision": "9152374166d30e64eeb7edacb813f621"
     },
     {
         "url": "manifest.json",
@@ -97,16 +117,56 @@ if (workbox) {
         "revision": "8987c4b748db7cbdf5e4c6165507121b"
     },
     {
+        "url": "pic (1).png",
+        "revision": "1b55be264fd07799f3341e42bee96158"
+    },
+    {
+        "url": "pic (10).png",
+        "revision": "40a9f5330662102fdd4d3931c0b7d5d9"
+    },
+    {
+        "url": "pic (2).png",
+        "revision": "28d015ffb5866d90245c6b72a93f9b3a"
+    },
+    {
+        "url": "pic (3).png",
+        "revision": "f7418782d1dceab83d4ffb2620f67cc1"
+    },
+    {
+        "url": "pic (4).png",
+        "revision": "8ea41f908f9094cdca8e2c765d5dc375"
+    },
+    {
+        "url": "pic (5).png",
+        "revision": "4d3494a0f621f9fc8533b06a76c9f8d8"
+    },
+    {
+        "url": "pic (6).png",
+        "revision": "a2f0d399fdebef27c6a6f8e8c278b47a"
+    },
+    {
+        "url": "pic (7).png",
+        "revision": "ddb50bfd25c96e796d68942641000e1e"
+    },
+    {
+        "url": "pic (8).png",
+        "revision": "64b8fd4aaea9c7d05dbf870e954de71f"
+    },
+    {
+        "url": "pic (9).png",
+        "revision": "1cab582ecccb191ed26d9a2ae07f35db"
+    },
+    {
         "url": "readme.md",
-        "revision": "819466aa9027d4df796b3c057af21d22"
+        "revision": "fcd8cbc1fe94aaee40cb86d0d9ba13ba"
     },
     {
         "url": "replacements-Yasin-linkedin-formatter.json",
-        "revision": "9fd4c8d9d0c17868935d9328c84530ab"
+        "revision": "b4f9e2c107fd8cadb049b0550cef4300"
     },
     {
         "url": "sw.js",
-        "revision": "ec803d5e8c96745861e4dd3e472a7850"
+        "revision": "c21ed4b429b6bd8141b0c2cd4bbf74c9"
     },
     {
         "url": "symbols-Yasin-linkedin-formatter.json",

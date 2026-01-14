@@ -1229,9 +1229,13 @@
                             tempPreview.className = outputPreview.className;
                             tempPreview.style.cssText = `position: absolute; left: -9999px; width: 600px; white-space: pre-wrap; word-wrap: break-word;`;
                             tempPreview.textContent = formatText(draft.content);
-                            if (/[\u0600-\u06FF]/.test(tempPreview.textContent)) {
+                            const isRtl = /^[ \t\n\r]*[\u0600-\u06FF]/.test(tempPreview.textContent);
+                            if (isRtl) {
                                 tempPreview.style.direction = 'rtl';
                                 tempPreview.style.textAlign = 'right';
+                            } else {
+                                tempPreview.style.direction = 'ltr';
+                                tempPreview.style.textAlign = 'left';
                             }
                             document.body.appendChild(tempPreview);
                             html2canvas(tempPreview, { scale: 2, useCORS: true }).then(canvas => {
@@ -1252,22 +1256,33 @@
                 const previewElement = document.getElementById('output-preview');
                 const originalDirection = previewElement.style.direction;
                 const originalTextAlign = previewElement.style.textAlign;
-                if (/[\u0600-\u06FF]/.test(previewElement.textContent)) {
+
+                // Improved detection: Only force RTL if the text specifically starts with RTL characters
+                const text = previewElement.textContent.trim();
+                const isRtl = /^[ \t\n\r]*[\u0600-\u06FF]/.test(text);
+
+                if (isRtl) {
                     previewElement.style.direction = 'rtl';
                     previewElement.style.textAlign = 'right';
+                } else {
+                    previewElement.style.direction = 'ltr';
+                    previewElement.style.textAlign = 'left';
                 }
-                html2canvas(document.getElementById('output-preview'), {
+
+                html2canvas(previewElement, {
                     useCORS: true,
-                    scale: 3
+                    scale: 3,
+                    backgroundColor: document.documentElement.classList.contains('dark') ? '#1f2937' : '#f9fafb'
                 }).then(canvas => {
                     const lines = inputText.value.split(/\r?\n/).map(l => l.trim());
-                    let titleLine = lines.find(l => l && l !== "بِسْمِ ٱللهِ ٱلرَّحْمَٰنِ ٱلرَّحِيْمِ");
-                    if (!titleLine) titleLine = "Untitled";
+                    let titleLine = lines.find(l => l && !l.includes("بسم الله")) || "Untitled";
                     const date = new Date().toISOString().slice(0, 10);
                     const link = document.createElement('a');
-                    link.download = `${titleLine} - ${date}.png`;
+                    link.download = `${titleLine.substring(0, 30)} - ${date}.png`;
                     link.href = canvas.toDataURL('image/png');
                     link.click();
+
+                    // Restore original UI styles
                     previewElement.style.direction = originalDirection;
                     previewElement.style.textAlign = originalTextAlign;
                 });
