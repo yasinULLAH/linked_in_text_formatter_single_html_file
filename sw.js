@@ -13,180 +13,72 @@ if (workbox) {
 
     workbox.precaching.precacheAndRoute([
     {
-        "url": "icon-72.png",
-        "revision": "d7e2fea916659bbf271b4632f028fed5"
-    },
-    {
-        "url": "icon-96.png",
-        "revision": "f1bdf68dd999551760088eb79f5cbcba"
-    },
-    {
-        "url": "icon-128.png",
-        "revision": "1ec8980d1a4a78149a5ec7aac0a52a79"
-    },
-    {
-        "url": "icon-144.png",
-        "revision": "70839b0a9ce56b64a72ca87b9c29f139"
-    },
-    {
-        "url": "icon-152.png",
-        "revision": "24fd20976f6dc6d81b99bdecd571fced"
-    },
-    {
-        "url": "icon-192.png",
-        "revision": "286958b45be08bdc916b8e3126b2203d"
-    },
-    {
-        "url": "icon-384.png",
-        "revision": "d3d46f60ff5014f7d85d047e1c55329f"
-    },
-    {
-        "url": "icon-512.png",
-        "revision": "1a98134a086859d517de611e9e0579bc"
-    },
-    {
-        "url": "favicon.ico",
-        "revision": "7cbcf8be98d3ce63133537d07504db0f"
-    },
-    {
-        "url": ".gitattributes",
-        "revision": "05bdb783ee6514c8c072e47680af8ff7"
-    },
-    {
-        "url": "Advanced LinkedIn Formatter (1).docx",
-        "revision": "0f79449e7236de5e2a69d9726c000d5e"
-    },
-    {
-        "url": "Advanced LinkedIn Formatter.docx",
-        "revision": "192b013681453fb9e72320d1f5c708a0"
-    },
-    {
-        "url": "Advanced LinkedIn Formatter.pdf",
-        "revision": "e270b40db6d8b4b642d5fccf05c80813"
-    },
-    {
-        "url": "build pwa make html app offline and installable yasin best working re-run this for updates best for html only.py",
-        "revision": "912a9d55d74613b8f4f07180d0df1fd3"
-    },
-    {
-        "url": "Copy (2) of index.html",
-        "revision": "2d4552433786ea2742f97d24b15a0cda"
-    },
-    {
-        "url": "Copy of index.html",
-        "revision": "704b643820a12da3c5569001ef2df08d"
-    },
-    {
-        "url": "Copy of readme.md",
-        "revision": "819466aa9027d4df796b3c057af21d22"
-    },
-    {
         "url": "index.html",
-        "revision": "8a324d710a53fff21a2d78ab13dd9fa5"
-    },
-    {
-        "url": "linkedin-formatter-backup-2025-09-29.json",
-        "revision": "55f20e38f1fc03ddbbedcea7965f222c"
-    },
-    {
-        "url": "linkedin-formatter-backup-2025-11-19.json",
-        "revision": "9152374166d30e64eeb7edacb813f621"
+        "revision": "4ecc8bdb891022e5f00322d76ecca4db"
     },
     {
         "url": "manifest.json",
-        "revision": "0cc368b38cab335f44f3f0ec6c9bb905"
-    },
-    {
-        "url": "NotoNastaliqUrdu-Bold.ttf",
-        "revision": "0204aebe7b41dc5091f28628d427e455"
-    },
-    {
-        "url": "NotoNastaliqUrdu-Medium.ttf",
-        "revision": "98d52a2c6f7a8d671f352145d2205c56"
-    },
-    {
-        "url": "NotoNastaliqUrdu-Regular.ttf",
-        "revision": "4537f856ebf024967b0314068f623d4d"
-    },
-    {
-        "url": "NotoNastaliqUrdu-SemiBold.ttf",
-        "revision": "c01bbd4250a9d3547a7df33f510e3370"
+        "revision": "8611f784b514dde3207ccdb9b2ed8ab4"
     },
     {
         "url": "offline.html",
-        "revision": "8987c4b748db7cbdf5e4c6165507121b"
+        "revision": "64a350ab650c58cce464e72add16d5e5"
     },
     {
-        "url": "pic (1).png",
-        "revision": "1b55be264fd07799f3341e42bee96158"
+        "url": "assets/js/pwa-register.js",
+        "revision": "9ffe219db9e4095ca6e1c998c569b16f"
     },
     {
-        "url": "pic (10).png",
-        "revision": "40a9f5330662102fdd4d3931c0b7d5d9"
+        "url": "assets/icons/icon-72.png",
+        "revision": "d7e2fea916659bbf271b4632f028fed5"
     },
     {
-        "url": "pic (2).png",
-        "revision": "28d015ffb5866d90245c6b72a93f9b3a"
+        "url": "assets/icons/icon-96.png",
+        "revision": "f1bdf68dd999551760088eb79f5cbcba"
     },
     {
-        "url": "pic (3).png",
-        "revision": "f7418782d1dceab83d4ffb2620f67cc1"
+        "url": "assets/icons/icon-128.png",
+        "revision": "1ec8980d1a4a78149a5ec7aac0a52a79"
     },
     {
-        "url": "pic (4).png",
-        "revision": "8ea41f908f9094cdca8e2c765d5dc375"
+        "url": "assets/icons/icon-144.png",
+        "revision": "70839b0a9ce56b64a72ca87b9c29f139"
     },
     {
-        "url": "pic (5).png",
-        "revision": "4d3494a0f621f9fc8533b06a76c9f8d8"
+        "url": "assets/icons/icon-152.png",
+        "revision": "24fd20976f6dc6d81b99bdecd571fced"
     },
     {
-        "url": "pic (6).png",
-        "revision": "a2f0d399fdebef27c6a6f8e8c278b47a"
+        "url": "assets/icons/icon-192.png",
+        "revision": "286958b45be08bdc916b8e3126b2203d"
     },
     {
-        "url": "pic (7).png",
-        "revision": "ddb50bfd25c96e796d68942641000e1e"
+        "url": "assets/icons/icon-384.png",
+        "revision": "d3d46f60ff5014f7d85d047e1c55329f"
     },
     {
-        "url": "pic (8).png",
-        "revision": "64b8fd4aaea9c7d05dbf870e954de71f"
+        "url": "assets/icons/icon-512.png",
+        "revision": "1a98134a086859d517de611e9e0579bc"
     },
     {
-        "url": "pic (9).png",
-        "revision": "1cab582ecccb191ed26d9a2ae07f35db"
+        "url": "assets/icons/favicon.ico",
+        "revision": "7cbcf8be98d3ce63133537d07504db0f"
     },
     {
-        "url": "readme.md",
-        "revision": "fcd8cbc1fe94aaee40cb86d0d9ba13ba"
-    },
-    {
-        "url": "replacements-Yasin-linkedin-formatter.json",
-        "revision": "b4f9e2c107fd8cadb049b0550cef4300"
-    },
-    {
-        "url": "sw.js",
-        "revision": "c21ed4b429b6bd8141b0c2cd4bbf74c9"
-    },
-    {
-        "url": "symbols-Yasin-linkedin-formatter.json",
-        "revision": "a2fbf1490c81cb76782938eaf8a35ec6"
-    },
-    {
-        "url": "fonts/NotoNastaliqUrdu-Bold.ttf",
-        "revision": "0204aebe7b41dc5091f28628d427e455"
-    },
-    {
-        "url": "fonts/NotoNastaliqUrdu-Medium.ttf",
-        "revision": "98d52a2c6f7a8d671f352145d2205c56"
-    },
-    {
-        "url": "fonts/NotoNastaliqUrdu-Regular.ttf",
+        "url": "assets/fonts/NotoNastaliqUrdu-Regular.ttf",
         "revision": "4537f856ebf024967b0314068f623d4d"
     },
     {
-        "url": "fonts/NotoNastaliqUrdu-SemiBold.ttf",
+        "url": "assets/fonts/NotoNastaliqUrdu-Medium.ttf",
+        "revision": "98d52a2c6f7a8d671f352145d2205c56"
+    },
+    {
+        "url": "assets/fonts/NotoNastaliqUrdu-SemiBold.ttf",
         "revision": "c01bbd4250a9d3547a7df33f510e3370"
+    },
+    {
+        "url": "assets/fonts/NotoNastaliqUrdu-Bold.ttf",
+        "revision": "0204aebe7b41dc5091f28628d427e455"
     }
 ]);
 
@@ -201,6 +93,16 @@ if (workbox) {
             cacheName: 'image-cache',
             plugins: [ new workbox.expiration.ExpirationPlugin({ maxEntries: 60, maxAgeSeconds: 30 * 24 * 60 * 60 }) ],
         })
+    );
+
+    workbox.routing.registerRoute(
+        ({url}) => url.origin === 'https://storage.googleapis.com' ||
+                   url.hostname === 'cdn.jsdelivr.net' ||
+                   url.hostname === 'cdnjs.cloudflare.com' ||
+                   url.hostname === 'cdn.tailwindcss.com' ||
+                   url.hostname === 'fonts.googleapis.com' ||
+                   url.hostname === 'fonts.gstatic.com',
+        new workbox.strategies.StaleWhileRevalidate({ cacheName: 'cdn-cache' })
     );
 
     workbox.routing.setCatchHandler(async ({event}) => {

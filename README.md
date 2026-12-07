@@ -12,19 +12,19 @@
 
 <table>
   <tr>
-    <td align="center"><img src="pic (1).png" width="100%"></td>
-    <td align="center"><img src="pic (2).png" width="100%"></td>
-    <td align="center"><img src="pic (3).png" width="100%"></td>
+    <td align="center"><img src="assets/screenshots/pic (1).png" width="100%"></td>
+    <td align="center"><img src="assets/screenshots/pic (2).png" width="100%"></td>
+    <td align="center"><img src="assets/screenshots/pic (3).png" width="100%"></td>
   </tr>
   <tr>
-    <td align="center"><img src="pic (4).png" width="100%"></td>
-    <td align="center"><img src="pic (5).png" width="100%"></td>
-    <td align="center"><img src="pic (6).png" width="100%"></td>
+    <td align="center"><img src="assets/screenshots/pic (4).png" width="100%"></td>
+    <td align="center"><img src="assets/screenshots/pic (5).png" width="100%"></td>
+    <td align="center"><img src="assets/screenshots/pic (6).png" width="100%"></td>
   </tr>
     <tr>
-    <td align="center"><img src="pic (7).png" width="100%"></td>
-    <td align="center"><img src="pic (8).png" width="100%"></td>
-    <td align="center"><img src="pic (9).png" width="100%"></td>
+    <td align="center"><img src="assets/screenshots/pic (7).png" width="100%"></td>
+    <td align="center"><img src="assets/screenshots/pic (8).png" width="100%"></td>
+    <td align="center"><img src="assets/screenshots/pic (9).png" width="100%"></td>
   </tr>
 </table>
 
@@ -67,6 +67,31 @@
 - **Icons**: Bootstrap Icons
 - **Libraries**: `compromise.js` (NLP), `html2canvas.js` (Image Export), `pdfmake.js` (PDF Export)
 - **PWA**: Service Worker with Workbox
+
+---
+
+### 📁 **Project Structure | پروجیکٹ کا ڈھانچہ**
+
+```
+index.html            Main application (single-file app)
+manifest.json         PWA manifest
+sw.js                 Service worker (must stay at root for full scope)
+offline.html          Offline fallback page
+README.md             This document
+assets/
+  js/                 pwa-register.js
+  icons/              PWA + favicon icons
+  fonts/              Noto Nastaliq Urdu TTFs
+  screenshots/        README screenshots
+data/
+  backups/            Exported app backups (.json)
+  rules/              Replacement / symbol rule sets
+docs/                 Word & PDF documentation
+archive/              Older copies of index.html and README
+scripts/              build-pwa.py (rebuilds manifest + service worker)
+```
+
+> `manifest.json`, `sw.js` and `offline.html` stay in the project root: a service worker's scope is limited to its own directory, so moving it would stop the PWA from controlling the whole app.
 
 ---
 

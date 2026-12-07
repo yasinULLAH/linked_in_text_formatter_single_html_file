@@ -6,7 +6,9 @@ from PIL import Image
 from bs4 import BeautifulSoup
 
 SOURCE_LOGO_PATH = r"C:\Users\Yasin\Downloads\Yasin Soft\logo.png"
-PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ICONS_DIR = os.path.join(PROJECT_DIR, "assets", "icons")
+EXCLUDED_DIRS = {"archive", "docs", "data", "scripts"}
 APP_NAME = "My Web App"
 SHORT_NAME = "WebApp"
 APP_DESCRIPTION = "A description of the web application."
@@ -27,6 +29,7 @@ def get_file_hash(path):
 
 def generate_favicon(source_path, output_dir):
     print("--- 1A. Generating favicon.ico ---")
+    os.makedirs(output_dir, exist_ok=True)
     favicon_path = os.path.join(output_dir, "favicon.ico")
     try:
         with Image.open(source_path) as logo:
@@ -35,7 +38,8 @@ def generate_favicon(source_path, output_dir):
             logo.save(favicon_path, format="ICO", sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
         print(f"✅ Created: favicon.ico")
         file_hash = get_file_hash(favicon_path)
-        return {"url": "favicon.ico", "revision": file_hash} if file_hash else None
+        icon_url = os.path.relpath(favicon_path, PROJECT_DIR).replace("\\", "/")
+        return {"url": icon_url, "revision": file_hash} if file_hash else None
     except Exception as e:
         print(f"❌ Error generating favicon.ico: {e}")
         return None
@@ -45,6 +49,7 @@ def generate_pwa_icons(source_path, output_dir):
     if not os.path.exists(source_path):
         print(f"❌ Error: Source logo not found at '{source_path}'.")
         return [], []
+    os.makedirs(output_dir, exist_ok=True)
     icon_sizes = [72, 96, 128, 144, 152, 192, 384, 512]
     generated_icons = []
     icon_metadata = []
@@ -63,9 +68,10 @@ def generate_pwa_icons(source_path, output_dir):
                 canvas.save(output_path, "PNG")
                 print(f"✅ Created: {filename}")
                 file_hash = get_file_hash(output_path)
+                icon_url = os.path.relpath(output_path, PROJECT_DIR).replace("\\", "/")
                 if file_hash:
-                    generated_icons.append({"url": filename, "revision": file_hash})
-                icon_metadata.append({"src": filename, "sizes": f"{size}x{size}", "type": "image/png"})
+                    generated_icons.append({"url": icon_url, "revision": file_hash})
+                icon_metadata.append({"src": icon_url, "sizes": f"{size}x{size}", "type": "image/png"})
         return generated_icons, icon_metadata
     except Exception as e:
         print(f"❌ Error generating icons: {e}")
@@ -77,7 +83,8 @@ def discover_assets(project_dir, generated_icons):
     existing_urls = {entry['url'] for entry in precache_list}
     html_files = []
     
-    for root, _, files in os.walk(project_dir):
+    for root, dirs, files in os.walk(project_dir):
+        dirs[:] = [d for d in dirs if not d.startswith('.') and d not in EXCLUDED_DIRS]
         if any(part.startswith('.') for part in root.split(os.sep)):
             continue
         for file in files:
@@ -178,25 +185,8 @@ if (workbox) {{
 def update_html_files(html_files):
     print("\n--- 5. Updating HTML Files ---")
     manifest_link_str = '<link rel="manifest" href="manifest.json">'
-    favicon_link_str = '<link rel="icon" type="image/x-icon" href="favicon.ico">'
-    sw_script_str = f"""<script type="module">
-  import {{ Workbox }} from 'https://storage.googleapis.com/workbox-cdn/releases/7.0.0/workbox-window.prod.mjs';
-
-  const swUrl = './sw.js';
-  const wb = new Workbox(swUrl);
-
-  wb.addEventListener('waiting', () => {{
-    console.log('A new service worker is waiting to activate.');
-    wb.messageSW({{ type: 'SKIP_WAITING' }});
-  }});
-
-  wb.addEventListener('controlling', () => {{
-    console.log('The new service worker is now in control. Reloading page for updates...');
-    window.location.reload();
-  }});
-
-  wb.register();
-</script>"""
+    favicon_link_str = '<link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">'
+    sw_script_str = """<script src="assets/js/pwa-register.js" type="module"></script>"""
     for html_path in html_files:
         try:
             with open(html_path, 'r+', encoding='utf-8', errors='ignore') as f:
@@ -204,7 +194,8 @@ def update_html_files(html_files):
                 soup = BeautifulSoup(content, 'html.parser')
 
                 for s in soup.find_all("script"):
-                    if "workbox-window" in s.text or "navigator.serviceWorker" in s.text:
+                    src = s.get("src") or ""
+                    if "workbox-window" in s.text or "navigator.serviceWorker" in s.text or "pwa-register.js" in src:
                         s.decompose()
 
                 soup.body.append(BeautifulSoup(sw_script_str, 'html.parser'))
@@ -230,8 +221,8 @@ if __name__ == "__main__":
             f.write("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><title>Offline</title></head><body><h1>You are offline.</h1></body></html>")
         print("✅ Created 'offline.html'.")
 
-    favicon_entry = generate_favicon(SOURCE_LOGO_PATH, PROJECT_DIR)
-    generated_icons, icon_metadata = generate_pwa_icons(SOURCE_LOGO_PATH, PROJECT_DIR)
+    favicon_entry = generate_favicon(SOURCE_LOGO_PATH, ICONS_DIR)
+    generated_icons, icon_metadata = generate_pwa_icons(SOURCE_LOGO_PATH, ICONS_DIR)
 
     precache_list, html_files = discover_assets(PROJECT_DIR, generated_icons + ([favicon_entry] if favicon_entry else []))
     
