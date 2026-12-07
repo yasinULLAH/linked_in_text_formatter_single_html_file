@@ -238,6 +238,25 @@
     .toast-enter {
       animation: toastIn 0.2s ease-out forwards;
     }
+
+    body.app-fullscreen header > div,
+    body.app-fullscreen main {
+      max-width: 100%;
+    }
+
+    .composer-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      border-radius: 0 !important;
+      height: 100dvh;
+    }
+
+    .composer-fullscreen #input-text {
+      flex: 1 1 0%;
+      min-height: 0 !important;
+      resize: none;
+    }
   </style>
   <link rel="manifest" href="manifest.json">
 </head>
@@ -304,6 +323,10 @@
         <button type="button" id="theme-toggle" class="header-icon-btn" title="Toggle Light / Dark Theme">
           <i data-lucide="moon" class="w-4 h-4"></i>
         </button>
+
+        <button type="button" id="fullscreen-btn" class="header-icon-btn" title="Toggle Full Screen" aria-label="Toggle Full Screen">
+          <i data-lucide="maximize" class="w-4 h-4"></i>
+        </button>
       </div>
     </div>
   </header>
@@ -314,7 +337,7 @@
 
       <!-- LEFT COLUMN: Editor, Formatting Toolbar & Live Analytics (7 cols) -->
       <section class="lg:col-span-7 flex flex-col gap-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
+        <div id="composer-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
           <!-- Editor Header + Quick Actions -->
           <div class="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-900">
             <div class="flex items-center gap-2">
@@ -322,6 +345,9 @@
               <span id="autosave-status" class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400"></span>
             </div>
             <div class="flex items-center gap-1.5">
+              <button type="button" id="composer-fullscreen-btn" class="tool-btn text-xs gap-1" title="Expand Composer Full Screen (Ctrl+Shift+F)" aria-label="Expand Composer Full Screen">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Expand</span>
+              </button>
               <button type="button" id="find-replace-toggle" class="tool-btn text-xs gap-1" title="Find &amp; Replace (Ctrl+F)">
                 <i data-lucide="search" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Find</span>
               </button>
@@ -930,6 +956,7 @@
         <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800"><span>Undo / Redo</span><kbd class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">Ctrl + Z / Y</kbd></div>
         <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800"><span>Save / Update Draft</span><kbd class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">Ctrl + S</kbd></div>
         <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800"><span>Find &amp; Replace</span><kbd class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">Ctrl + F</kbd></div>
+        <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800"><span>Expand Composer Full Screen</span><kbd class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">Ctrl + Shift + F</kbd></div>
         <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800"><span>Copy Formatted Post</span><kbd class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">Ctrl + Shift + C</kbd></div>
         <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800"><span>Open Draft Manager</span><kbd class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">Ctrl + Shift + D</kbd></div>
         <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800"><span>Open Replacements</span><kbd class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">Ctrl + Shift + R</kbd></div>
@@ -1318,6 +1345,9 @@
       const undoBtn = document.getElementById('undo-btn');
       const redoBtn = document.getElementById('redo-btn');
       const themeToggle = document.getElementById('theme-toggle');
+      const fullscreenBtn = document.getElementById('fullscreen-btn');
+      const composerCard = document.getElementById('composer-card');
+      const composerFullscreenBtn = document.getElementById('composer-fullscreen-btn');
       const symbolModeBtn = document.getElementById('symbol-mode-btn');
 
       // ---------- Core Formatter ----------
@@ -2275,6 +2305,53 @@
           const isDark = document.documentElement.classList.toggle('dark');
           Storage.set('theme', isDark ? 'dark' : 'light');
           themeToggle.innerHTML = isDark ? '<i data-lucide="sun" class="w-4 h-4 text-amber-400"></i>' : '<i data-lucide="moon" class="w-4 h-4"></i>'; refreshIcons();
+        });
+
+        const updateFullscreenState = () => {
+          const isFull = !!(document.fullscreenElement || document.webkitFullscreenElement);
+          document.body.classList.toggle('app-fullscreen', isFull);
+          fullscreenBtn.classList.toggle('tool-btn-active', isFull);
+          fullscreenBtn.title = isFull ? 'Exit Full Screen' : 'Toggle Full Screen';
+          fullscreenBtn.setAttribute('aria-pressed', String(isFull));
+          fullscreenBtn.innerHTML = isFull ? '<i data-lucide="minimize" class="w-4 h-4"></i>' : '<i data-lucide="maximize" class="w-4 h-4"></i>';
+          refreshIcons();
+        };
+
+        fullscreenBtn.addEventListener('click', () => {
+          const isFull = !!(document.fullscreenElement || document.webkitFullscreenElement);
+          if (isFull) {
+            const exitFn = document.exitFullscreen || document.webkitExitFullscreen;
+            if (exitFn) Promise.resolve(exitFn.call(document)).catch(() => {});
+          } else {
+            const reqFn = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+            if (reqFn) {
+              Promise.resolve(reqFn.call(document.documentElement)).catch(() => {
+                showToast('Fullscreen was blocked by the browser', 'error');
+              });
+            } else {
+              showToast('Fullscreen is not supported in this browser', 'error');
+            }
+          }
+        });
+
+        document.addEventListener('fullscreenchange', updateFullscreenState);
+        document.addEventListener('webkitfullscreenchange', updateFullscreenState);
+
+        const setComposerFullscreen = (active) => {
+          composerCard.classList.toggle('composer-fullscreen', active);
+          document.body.classList.toggle('overflow-hidden', active);
+          composerFullscreenBtn.classList.toggle('tool-btn-active', active);
+          composerFullscreenBtn.title = active ? 'Exit Composer Full Screen (Esc)' : 'Expand Composer Full Screen (Ctrl+Shift+F)';
+          composerFullscreenBtn.setAttribute('aria-pressed', String(active));
+          composerFullscreenBtn.innerHTML = active
+            ? '<i data-lucide="minimize-2" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Exit</span>'
+            : '<i data-lucide="maximize-2" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Expand</span>';
+          refreshIcons();
+          if (active) inputText.focus();
+        };
+
+        composerFullscreenBtn.addEventListener('click', () => {
+          setComposerFullscreen(!composerCard.classList.contains('composer-fullscreen'));
         });
 
         // Editor input
@@ -3269,9 +3346,16 @@
         // Safe Global Keyboard Shortcuts (never hijacks typing uppercase letters!)
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
-            document.querySelectorAll('.modal-backdrop.flex').forEach((m) => {
-              if (m.id !== 'confirm-modal') closeModal(m);
-            });
+            const openModals = document.querySelectorAll('.modal-backdrop.flex');
+            if (openModals.length > 0) {
+              openModals.forEach((m) => {
+                if (m.id !== 'confirm-modal') closeModal(m);
+              });
+              return;
+            }
+            if (composerCard.classList.contains('composer-fullscreen')) {
+              setComposerFullscreen(false);
+            }
             return;
           }
 
@@ -3296,6 +3380,9 @@
           } else if (!e.shiftKey && key === 'f') {
             e.preventDefault();
             document.getElementById('find-replace-toggle').click();
+          } else if (e.shiftKey && key === 'f') {
+            e.preventDefault();
+            composerFullscreenBtn.click();
           } else if (!e.shiftKey && key === ',') {
             e.preventDefault();
             document.getElementById('settings-btn').click();

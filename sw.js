@@ -50,7 +50,7 @@ if (workbox) {
     },
     {
         "url": "index.html",
-        "revision": "978cf376977c33a174b8ddaf54184f46"
+        "revision": "cd354f48e9ea3c9129c835059af6b457"
     },
     {
         "url": "manifest.json",
@@ -58,7 +58,7 @@ if (workbox) {
     },
     {
         "url": "offline.html",
-        "revision": "738387a8e24b4eea9a498139f971d266"
+        "revision": "408e3fd4541de832564e6d2b4f92f6fa"
     },
     {
         "url": "assets/fonts/NotoNastaliqUrdu-Bold.ttf",
