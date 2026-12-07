@@ -4,9 +4,22 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LinkedIn Studio Pro — Advanced Text Formatter &amp; Post Workspace</title>
-  <meta name="description" content="Production-ready LinkedIn text formatter with authentic feed preview, engagement coach, draft management, templates, hooks, regex replacements, flower mode, and multi-platform export." />
-  <meta name="keywords" content="linkedin formatter, text formatter, draft management, auto-save, linkedin post editor, Yasin Ullah, Pakistan" />
+  <meta name="description" content="LinkedIn Studio Pro — Offline-ready LinkedIn Unicode text formatter, authentic feed preview, bilingual Urdu/RTL Markdown editor, Post Quality Coach, Draft Manager, IndexedDB Version History, and free Puter AI rewriter." />
+  <meta name="keywords" content="linkedin formatter, linkedin text formatter, unicode bold italic, urdu markdown editor, rtl post editor, linkedin preview, ai post rewriter, pwa, Yasin Ullah, Pakistan" />
   <meta name="author" content="Yasin Ullah, Pakistan" />
+  <meta name="theme-color" content="#0a66c2" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="LinkedIn Studio" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="LinkedIn Studio Pro — Advanced Text Formatter &amp; Post Workspace" />
+  <meta property="og:description" content="Format LinkedIn &amp; bilingual Urdu/English posts with Unicode styles, live feed preview, Quality Coach, Draft Manager, Version History, and free Puter AI rewrite." />
+  <meta property="og:image" content="assets/icons/icon-512.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LinkedIn Studio Pro — Advanced Text Formatter &amp; Post Workspace" />
+  <meta name="twitter:description" content="Format LinkedIn &amp; bilingual Urdu/English posts with live feed preview, Quality Coach, and free Puter AI rewrite." />
+  <meta name="twitter:image" content="assets/icons/icon-512.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a66c2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='700' font-size='34' fill='white'%3Ein%3C/text%3E%3C/svg%3E" />
 
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -66,9 +79,34 @@
       --font-urdu: 'Noto Nastaliq Urdu', Calibri, serif;
     }
 
+    html,
+    body {
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
       font-family: var(--font-primary);
       -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    a,
+    input,
+    select,
+    textarea {
+      touch-action: manipulation;
+    }
+
+    @media (max-width: 639px) {
+      textarea#input-text,
+      input[type="text"],
+      input[type="url"],
+      input[type="number"],
+      select,
+      textarea {
+        font-size: 16px;
+      }
     }
 
     textarea#input-text,
@@ -478,6 +516,8 @@
         color: #000000 !important;
       }
       header,
+      #mobile-bottom-bar,
+      #mobile-tools-drawer,
       #workspace-left,
       #workspace-splitter,
       #preview-header-bar,
@@ -516,13 +556,13 @@
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200">
   <!-- Toast Container -->
-  <div id="toast-container" class="fixed bottom-4 right-4 z-[90] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+  <div id="toast-container" class="fixed bottom-20 lg:bottom-4 right-3 left-3 sm:left-auto sm:right-4 z-[90] flex flex-col gap-2 sm:max-w-sm sm:w-full pointer-events-none"></div>
 
   <!-- Top Navigation Bar -->
   <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-[1440px] mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
       <!-- Brand + Active Draft Indicator -->
-      <div class="flex items-center gap-3 min-w-0">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-linkedin-600 text-white flex items-center justify-center shadow-sm shrink-0">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
         </div>
@@ -552,35 +592,35 @@
           <span id="history-count-badge" class="text-[11px] px-1.5 py-0.2 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold">0</span>
         </button>
 
-        <button type="button" id="open-templates-btn" class="header-icon-btn" title="Templates, Hooks &amp; CTAs">
+        <button type="button" id="open-templates-btn" class="header-icon-btn hidden md:inline-flex" title="Templates, Hooks &amp; CTAs">
           <i data-lucide="sparkles" class="w-4 h-4"></i>
           <span class="hidden lg:inline">Library</span>
         </button>
 
-        <button type="button" id="replacements-btn" class="header-icon-btn" title="Custom Regex Replacements (Ctrl+Shift+R)">
+        <button type="button" id="replacements-btn" class="header-icon-btn hidden md:inline-flex" title="Custom Regex Replacements (Ctrl+Shift+R)">
           <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
           <span class="hidden xl:inline">Rules</span>
           <span id="rules-count-badge" class="hidden text-[11px] px-1.5 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 font-bold">0</span>
         </button>
 
-        <button type="button" id="symbol-mode-btn" class="header-icon-btn" title="Toggle Flower Mode">
+        <button type="button" id="symbol-mode-btn" class="header-icon-btn hidden md:inline-flex" title="Toggle Flower Mode">
           <i data-lucide="flower-2" class="w-4 h-4"></i>
           <span class="hidden xl:inline">Flower</span>
         </button>
 
-        <button type="button" id="symbol-crud-btn" class="header-icon-btn" title="Manage Flower Mode Symbols">
+        <button type="button" id="symbol-crud-btn" class="header-icon-btn hidden md:inline-flex" title="Manage Flower Mode Symbols">
           <i data-lucide="palette" class="w-4 h-4"></i>
         </button>
 
-        <button type="button" id="markdown-help-btn" class="header-icon-btn hidden sm:inline-flex" title="Markdown &amp; Urdu RTL Guide">
+        <button type="button" id="markdown-help-btn" class="header-icon-btn hidden md:inline-flex" title="Markdown &amp; Urdu RTL Guide">
           <i data-lucide="book-open" class="w-4 h-4"></i>
         </button>
 
-        <button type="button" id="shortcuts-btn" class="header-icon-btn hidden sm:inline-flex" title="Keyboard Shortcuts">
+        <button type="button" id="shortcuts-btn" class="header-icon-btn hidden md:inline-flex" title="Keyboard Shortcuts">
           <i data-lucide="keyboard" class="w-4 h-4"></i>
         </button>
 
-        <button type="button" id="settings-btn" class="header-icon-btn" title="Settings &amp; Profile (Ctrl+,)">
+        <button type="button" id="settings-btn" class="header-icon-btn hidden md:inline-flex" title="Settings &amp; Profile (Ctrl+,)">
           <i data-lucide="settings" class="w-4 h-4"></i>
         </button>
 
@@ -588,29 +628,46 @@
           <i data-lucide="moon" class="w-4 h-4"></i>
         </button>
 
-        <button type="button" id="fullscreen-btn" class="header-icon-btn" title="Toggle Full Screen" aria-label="Toggle Full Screen">
+        <button type="button" id="fullscreen-btn" class="header-icon-btn hidden md:inline-flex" title="Toggle Full Screen" aria-label="Toggle Full Screen">
           <i data-lucide="maximize" class="w-4 h-4"></i>
         </button>
+
+        <button type="button" id="mobile-menu-btn" class="header-icon-btn md:hidden" title="More Tools" aria-label="More Tools" aria-expanded="false">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-tools-drawer" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-3 shadow-lg">
+      <div class="grid grid-cols-4 gap-2 text-[11px] font-semibold">
+        <button type="button" class="mobile-proxy-btn flex flex-col items-center justify-center gap-1 p-2 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200" data-target="open-templates-btn"><i data-lucide="sparkles" class="w-4 h-4 text-linkedin-600 dark:text-blue-400"></i><span>Library</span></button>
+        <button type="button" class="mobile-proxy-btn flex flex-col items-center justify-center gap-1 p-2 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200" data-target="replacements-btn"><i data-lucide="arrow-left-right" class="w-4 h-4 text-amber-500"></i><span>Rules</span></button>
+        <button type="button" class="mobile-proxy-btn flex flex-col items-center justify-center gap-1 p-2 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200" data-target="symbol-mode-btn"><i data-lucide="flower-2" class="w-4 h-4 text-pink-500"></i><span>Flower</span></button>
+        <button type="button" class="mobile-proxy-btn flex flex-col items-center justify-center gap-1 p-2 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200" data-target="symbol-crud-btn"><i data-lucide="palette" class="w-4 h-4 text-purple-500"></i><span>Symbols</span></button>
+        <button type="button" class="mobile-proxy-btn flex flex-col items-center justify-center gap-1 p-2 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200" data-target="markdown-help-btn"><i data-lucide="book-open" class="w-4 h-4 text-emerald-500"></i><span>Guide</span></button>
+        <button type="button" class="mobile-proxy-btn flex flex-col items-center justify-center gap-1 p-2 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200" data-target="shortcuts-btn"><i data-lucide="keyboard" class="w-4 h-4 text-slate-500"></i><span>Shortcuts</span></button>
+        <button type="button" class="mobile-proxy-btn flex flex-col items-center justify-center gap-1 p-2 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200" data-target="settings-btn"><i data-lucide="settings" class="w-4 h-4 text-slate-600 dark:text-slate-300"></i><span>Settings</span></button>
+        <button type="button" class="mobile-proxy-btn flex flex-col items-center justify-center gap-1 p-2 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200" data-target="fullscreen-btn"><i data-lucide="maximize" class="w-4 h-4 text-indigo-500"></i><span>Full Screen</span></button>
       </div>
     </div>
   </header>
 
   <!-- Main Workspace -->
-  <main class="max-w-[1440px] mx-auto px-3 sm:px-5 py-4 sm:py-5">
+  <main class="max-w-[1440px] mx-auto px-2.5 sm:px-5 pt-3 pb-20 lg:py-5">
     <div id="workspace-grid" class="flex flex-col lg:flex-row gap-5 lg:gap-0 items-start">
 
       <!-- LEFT COLUMN: Editor, Formatting Toolbar & Live Analytics (7 cols) -->
       <section id="workspace-left" class="w-full lg:w-[58%] lg:min-w-[360px] flex flex-col gap-4">
         <div id="composer-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
           <!-- Editor Header + Quick Actions -->
-          <div class="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-900">
-            <div class="flex items-center gap-2">
+          <div class="px-3 sm:px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-900">
+            <div class="flex items-center gap-2 min-w-0">
               <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Composer</span>
-              <span id="autosave-status" class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400"></span>
+              <span id="autosave-status" class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 truncate"></span>
             </div>
-            <div class="flex items-center gap-1.5">
+            <div class="flex flex-wrap items-center gap-1 sm:gap-1.5">
               <button type="button" id="ai-rewrite-btn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white shadow-sm transition cursor-pointer" title="AI Rewrite &amp; Fix Coach Issues with Puter (Ctrl+Shift+A)">
-                <i data-lucide="wand-sparkles" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">AI Rewrite</span>
+                <i data-lucide="wand-sparkles" class="w-3.5 h-3.5"></i><span>AI</span><span class="hidden sm:inline">Rewrite</span>
               </button>
               <button type="button" id="dir-toggle-btn" class="tool-btn text-xs gap-1" title="Cycle Text Direction (Auto / RTL / LTR)">
                 <i data-lucide="arrow-left-right" class="w-3.5 h-3.5"></i><span id="dir-toggle-label">Auto</span>
@@ -624,11 +681,11 @@
               <button type="button" id="new-post-btn" class="tool-btn text-xs gap-1" title="Start Fresh Post">
                 <i data-lucide="file-plus" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">New</span>
               </button>
-              <button type="button" id="save-draft-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-linkedin-600 hover:bg-linkedin-700 text-white transition cursor-pointer" title="Save New Draft (Ctrl+S)">
-                <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i> Save Draft
+              <button type="button" id="save-draft-btn" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-linkedin-600 hover:bg-linkedin-700 text-white transition cursor-pointer" title="Save New Draft (Ctrl+S)">
+                <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i><span>Save</span><span class="hidden sm:inline">Draft</span>
               </button>
-              <button type="button" id="update-draft-btn" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer" title="Update Loaded Draft (Ctrl+S)">
-                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Update Draft
+              <button type="button" id="update-draft-btn" class="hidden inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer" title="Update Loaded Draft (Ctrl+S)">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i><span>Update</span><span class="hidden sm:inline">Draft</span>
               </button>
               <button type="button" id="save-as-copy-btn" class="hidden tool-btn text-xs gap-1" title="Save As New Copy">
                 <i data-lucide="copy-plus" class="w-3.5 h-3.5"></i>
@@ -637,9 +694,9 @@
           </div>
 
           <!-- Formatting Toolbar -->
-          <div class="toolbar px-3 py-2 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-1 bg-white dark:bg-slate-900">
+          <div class="toolbar px-2 sm:px-3 py-2 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-1 bg-white dark:bg-slate-900">
             <!-- Text Styles -->
-            <div class="flex items-center gap-0.5 pr-2 border-r border-slate-200 dark:border-slate-700">
+            <div class="flex items-center gap-0.5 sm:pr-2 sm:border-r border-slate-200 dark:border-slate-700">
               <button type="button" class="tool-btn" data-format="bold" title="Bold (**text**) [Ctrl+B]"><i data-lucide="bold" class="w-4 h-4"></i></button>
               <button type="button" class="tool-btn" data-format="italic" title="Italic (*text*) [Ctrl+I]"><i data-lucide="italic" class="w-4 h-4"></i></button>
               <button type="button" class="tool-btn" data-format="bolditalic" title="Bold Italic (***text***) [Ctrl+Shift+B]"><span class="font-bold italic text-xs">BI</span></button>
@@ -650,7 +707,7 @@
             </div>
 
             <!-- Structure & Lists -->
-            <div class="flex items-center gap-0.5 pr-2 border-r border-slate-200 dark:border-slate-700">
+            <div class="flex items-center gap-0.5 sm:pr-2 sm:border-r border-slate-200 dark:border-slate-700">
               <button type="button" class="tool-btn" data-format="h1" title="Heading 1 (# )"><i data-lucide="heading-1" class="w-4 h-4"></i></button>
               <button type="button" class="tool-btn" data-format="h2" title="Heading 2 (## )"><i data-lucide="heading-2" class="w-4 h-4"></i></button>
               <button type="button" class="tool-btn" data-format="h3" title="Heading 3 (### )"><i data-lucide="heading-3" class="w-4 h-4"></i></button>
@@ -661,7 +718,7 @@
               <button type="button" class="tool-btn" data-format="divider" title="Insert Divider Line"><i data-lucide="minus" class="w-4 h-4"></i></button>
             </div>
 
-            <div class="flex items-center gap-0.5 pr-2 border-r border-slate-200 dark:border-slate-700">
+            <div class="flex items-center gap-0.5 sm:pr-2 sm:border-r border-slate-200 dark:border-slate-700">
               <button type="button" class="tool-btn" data-format="codeblock" title="Code Block (```)"><i data-lucide="square-code" class="w-4 h-4"></i></button>
               <button type="button" class="tool-btn" data-format="link" title="Insert Link ([text](url))"><i data-lucide="link" class="w-4 h-4"></i></button>
               <button type="button" class="tool-btn" data-format="image" title="Insert Image (![alt](url))"><i data-lucide="image" class="w-4 h-4"></i></button>
@@ -670,7 +727,7 @@
             </div>
 
             <!-- Utilities -->
-            <div class="flex items-center gap-0.5 pr-2 border-r border-slate-200 dark:border-slate-700">
+            <div class="flex items-center gap-0.5 sm:pr-2 sm:border-r border-slate-200 dark:border-slate-700">
               <button type="button" class="tool-btn" id="emoji-picker-btn" title="Emoji &amp; Symbols Picker"><i data-lucide="smile" class="w-4 h-4"></i></button>
               <div class="relative">
                 <button type="button" class="tool-btn gap-0.5" id="case-dropdown-btn" title="Change Text Case">
@@ -801,7 +858,7 @@
           </div>
 
           <!-- Preview Viewport -->
-          <div id="preview-viewport" class="p-4 bg-slate-100/80 dark:bg-slate-950/60 min-h-[340px] max-h-[520px] overflow-y-auto flex justify-center">
+          <div id="preview-viewport" class="p-3 sm:p-4 bg-slate-100/80 dark:bg-slate-950/60 min-h-[240px] sm:min-h-[340px] max-h-[65dvh] lg:max-h-[540px] overflow-y-auto flex justify-center">
             <!-- 1. Authentic LinkedIn Feed Card -->
             <div id="preview-feed-wrapper" class="w-full transition-all duration-200">
               <article id="linkedin-card-capture" class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
@@ -836,11 +893,11 @@
                   </span>
                   <span>0 comments • 0 reposts</span>
                 </div>
-                <div class="px-2 py-1.5 border-t border-slate-100 dark:border-slate-800 grid grid-cols-4 text-center text-xs font-semibold text-slate-500 dark:text-slate-400 select-none">
-                  <div class="py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="thumbs-up" class="w-3.5 h-3.5 inline mr-1 -mt-0.5"></i>Like</div>
-                  <div class="py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="message-square" class="w-3.5 h-3.5 inline mr-1 -mt-0.5"></i>Comment</div>
-                  <div class="py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="repeat-2" class="w-3.5 h-3.5 inline mr-1 -mt-0.5"></i>Repost</div>
-                  <div class="py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="send" class="w-3.5 h-3.5 inline mr-1 -mt-0.5"></i>Send</div>
+                <div class="px-2 py-1.5 border-t border-slate-100 dark:border-slate-800 grid grid-cols-4 text-center text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 select-none">
+                  <div class="py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center gap-1"><i data-lucide="thumbs-up" class="w-3.5 h-3.5 shrink-0"></i><span>Like</span></div>
+                  <div class="py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center gap-1"><i data-lucide="message-square" class="w-3.5 h-3.5 shrink-0"></i><span>Comment</span></div>
+                  <div class="py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center gap-1"><i data-lucide="repeat-2" class="w-3.5 h-3.5 shrink-0"></i><span>Repost</span></div>
+                  <div class="py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center gap-1"><i data-lucide="send" class="w-3.5 h-3.5 shrink-0"></i><span>Send</span></div>
                 </div>
               </article>
 
@@ -890,11 +947,11 @@
 
             <!-- Multi-Platform Smart Copy -->
             <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
-              <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
                 <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Cross-Platform Copy</span>
-                <input type="url" id="read-more-link-input" placeholder="Optional 'Read more' URL..." class="w-44 sm:w-52 px-2 py-1 text-[11px] rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-linkedin-500" />
+                <input type="url" id="read-more-link-input" placeholder="Optional 'Read more' URL..." class="w-full sm:w-52 px-2.5 py-1.5 sm:py-1 text-xs sm:text-[11px] rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-linkedin-500" />
               </div>
-              <div class="grid grid-cols-7 gap-1.5" id="social-share-container">
+              <div class="grid grid-cols-4 sm:grid-cols-7 gap-1.5" id="social-share-container">
                 <button type="button" class="btn-social-chip" data-platform="LinkedIn" data-limit="2990" title="Copy for LinkedIn (2,990 chars)">
                   <span class="text-xs font-extrabold leading-none">in</span><span class="text-[9px] font-semibold opacity-75">LI</span>
                 </button>
@@ -992,7 +1049,7 @@
           <option value="name">Name (A-Z)</option>
           <option value="longest">Longest First</option>
         </select>
-        <div class="flex items-center gap-1 border-l border-slate-200 dark:border-slate-700 pl-2">
+        <div class="flex flex-wrap items-center gap-1 sm:border-l border-slate-200 dark:border-slate-700 sm:pl-2">
           <button type="button" id="export-selected-drafts-btn" class="tool-btn text-xs gap-1" title="Export Selected as PDF"><i data-lucide="file-type" class="w-3.5 h-3.5 text-rose-500"></i> PDF</button>
           <button type="button" id="export-selected-txt" class="tool-btn text-xs gap-1" title="Export Selected as TXT &amp; MD"><i data-lucide="file-text" class="w-3.5 h-3.5 text-blue-500"></i> TXT</button>
           <button type="button" id="export-selected-jpg" class="tool-btn text-xs gap-1" title="Export Selected as JPG Images"><i data-lucide="image" class="w-3.5 h-3.5 text-emerald-500"></i> JPG</button>
@@ -1042,16 +1099,16 @@
   <!-- 3. Templates, Hooks & CTAs Library Modal -->
   <div id="library-modal" class="modal-backdrop fixed inset-0 bg-slate-950/60 hidden items-center justify-center z-50 p-3 sm:p-4">
     <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
-        <div class="flex items-center gap-3">
-          <h3 class="text-lg font-bold">Content Library</h3>
+      <div class="flex items-center justify-between gap-2 px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
+          <h3 class="text-base sm:text-lg font-bold">Content Library</h3>
           <div class="inline-flex rounded-lg bg-slate-100 dark:bg-slate-800 p-0.5 text-xs font-semibold">
-            <button type="button" class="lib-tab px-3 py-1 rounded-md bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm" data-tab="templates">Templates</button>
-            <button type="button" class="lib-tab px-3 py-1 rounded-md text-slate-600 dark:text-slate-400" data-tab="hooks">Viral Hooks</button>
-            <button type="button" class="lib-tab px-3 py-1 rounded-md text-slate-600 dark:text-slate-400" data-tab="ctas">Closing CTAs</button>
+            <button type="button" class="lib-tab px-2.5 sm:px-3 py-1 rounded-md bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm" data-tab="templates">Templates</button>
+            <button type="button" class="lib-tab px-2.5 sm:px-3 py-1 rounded-md text-slate-600 dark:text-slate-400" data-tab="hooks">Viral Hooks</button>
+            <button type="button" class="lib-tab px-2.5 sm:px-3 py-1 rounded-md text-slate-600 dark:text-slate-400" data-tab="ctas">Closing CTAs</button>
           </div>
         </div>
-        <button type="button" class="modal-close-btn tool-btn" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button type="button" class="modal-close-btn tool-btn shrink-0" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
 
       <div class="p-5 overflow-y-auto flex-grow">
@@ -1203,7 +1260,7 @@
         <input type="text" id="emoji-search" placeholder="Search emojis (e.g., rocket, star, arrow, check)..." class="w-full px-3 py-1.5 text-xs rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-linkedin-500" />
         <div id="emoji-category-tabs" class="flex flex-wrap gap-1"></div>
       </div>
-      <div id="emoji-grid" class="p-4 grid grid-cols-8 gap-1.5 overflow-y-auto flex-grow"></div>
+      <div id="emoji-grid" class="p-3 sm:p-4 grid grid-cols-6 sm:grid-cols-8 gap-1.5 overflow-y-auto flex-grow"></div>
     </div>
   </div>
 
@@ -1351,9 +1408,9 @@
         <input type="file" id="history-import-file" accept=".json" class="hidden" />
         <button type="button" id="history-clear-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 hover:bg-rose-100">Clear All</button>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 flex-1 overflow-hidden">
-        <div id="history-list" class="p-4 overflow-y-auto space-y-2 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-800"></div>
-        <div class="p-4 overflow-y-auto flex flex-col bg-slate-50/60 dark:bg-slate-950/40">
+      <div class="grid grid-cols-1 md:grid-cols-2 flex-1 overflow-y-auto md:overflow-hidden">
+        <div id="history-list" class="p-3 sm:p-4 overflow-y-auto min-h-[180px] space-y-2 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-800"></div>
+        <div class="p-3 sm:p-4 overflow-y-auto flex flex-col min-h-[200px] bg-slate-50/60 dark:bg-slate-950/40">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Snapshot Preview</span>
             <button type="button" id="history-restore-selected-btn" class="hidden px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white">Restore Version</button>
@@ -1552,6 +1609,21 @@ This English block renders LTR inside Markdown preview.
       </div>
     </div>
   </div>
+
+  <nav id="mobile-bottom-bar" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 grid grid-cols-4 gap-1 shadow-[0_-4px_16px_rgba(15,23,42,0.06)]">
+    <button type="button" id="mobile-nav-write" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[11px] font-semibold text-slate-700 dark:text-slate-200 active:bg-slate-100 dark:active:bg-slate-800">
+      <i data-lucide="pen-line" class="w-4 h-4 text-linkedin-600 dark:text-blue-400"></i><span>Write</span>
+    </button>
+    <button type="button" id="mobile-nav-preview" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[11px] font-semibold text-slate-700 dark:text-slate-200 active:bg-slate-100 dark:active:bg-slate-800">
+      <i data-lucide="eye" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i><span>Preview</span>
+    </button>
+    <button type="button" id="mobile-nav-ai" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[11px] font-semibold text-violet-700 dark:text-violet-300 active:bg-violet-50 dark:active:bg-violet-950/40">
+      <i data-lucide="wand-sparkles" class="w-4 h-4"></i><span>AI Fix</span>
+    </button>
+    <button type="button" id="mobile-nav-copy" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-[11px] font-bold bg-linkedin-600 text-white active:bg-linkedin-700">
+      <i data-lucide="clipboard-check" class="w-4 h-4"></i><span>Copy</span>
+    </button>
+  </nav>
 
   <script>
     (function () {
@@ -3109,7 +3181,7 @@ ${'<'}/html>`;
             const dateStr = new Date(draft.updatedAt || draft.id).toLocaleString();
             const snippet = (draft.content || '').replace(/\s+/g, ' ').slice(0, 95);
             return `
-            <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border ${isActive ? 'border-linkedin-500 bg-blue-50/40 dark:bg-blue-950/20' : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50'} transition">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3.5 rounded-xl border ${isActive ? 'border-linkedin-500 bg-blue-50/40 dark:bg-blue-950/20' : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50'} transition">
               <div class="flex items-start gap-3 min-w-0 flex-1">
                 <input type="checkbox" class="draft-select-checkbox mt-1 rounded" data-id="${draft.id}" />
                 <div class="min-w-0 flex-1">
@@ -3457,6 +3529,41 @@ ${'<'}/html>`;
 
         composerFullscreenBtn.addEventListener('click', () => {
           setComposerFullscreen(!composerCard.classList.contains('composer-fullscreen'));
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileToolsDrawer = document.getElementById('mobile-tools-drawer');
+        mobileMenuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isHidden = mobileToolsDrawer.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+        document.querySelectorAll('.mobile-proxy-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            mobileToolsDrawer.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            const target = document.getElementById(btn.dataset.target);
+            if (target) target.click();
+          });
+        });
+        document.addEventListener('click', (e) => {
+          if (!mobileToolsDrawer.classList.contains('hidden') && !mobileToolsDrawer.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+            mobileToolsDrawer.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+        document.getElementById('mobile-nav-write').addEventListener('click', () => {
+          composerCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setTimeout(() => inputText.focus(), 200);
+        });
+        document.getElementById('mobile-nav-preview').addEventListener('click', () => {
+          document.getElementById('preview-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        document.getElementById('mobile-nav-ai').addEventListener('click', () => {
+          openAiRewriteModal('fix_coach');
+        });
+        document.getElementById('mobile-nav-copy').addEventListener('click', () => {
+          document.getElementById('copy-btn').click();
         });
 
         // Editor input

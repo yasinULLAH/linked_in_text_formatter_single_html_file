@@ -13,12 +13,12 @@ SOURCE_LOGO_PATH = r"C:\Users\Yasin\Downloads\Yasin Soft\logo.png"
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ICONS_DIR = os.path.join(PROJECT_DIR, "assets", "icons")
 EXCLUDED_DIRS = {"archive", "docs", "data", "scripts", "screenshots"}
-EXCLUDED_FILES = {"sw.js", "build-pwa.pyw", "README.md", "index.html"}
-APP_NAME = "My Web App"
-SHORT_NAME = "WebApp"
-APP_DESCRIPTION = "A description of the web application."
-BACKGROUND_COLOR = "#ffffff"
-THEME_COLOR = "#007bff"
+EXCLUDED_FILES = {"sw.js", "build-pwa.pyw", "README.md", "CLIENT-README.md", "FEATURE-REPORT.md", "index.html"}
+APP_NAME = "LinkedIn Studio Pro"
+SHORT_NAME = "LinkedIn Studio"
+APP_DESCRIPTION = "Offline-ready LinkedIn Unicode text formatter, live feed preview, Urdu/RTL Markdown editor, Quality Coach, Draft Manager, and free Puter AI rewriter."
+BACKGROUND_COLOR = "#f8fafc"
+THEME_COLOR = "#0a66c2"
 VERSION = "1.0.9"
 
 def get_file_hash(path):

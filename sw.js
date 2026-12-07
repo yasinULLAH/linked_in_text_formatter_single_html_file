@@ -56,7 +56,7 @@ if (workbox) {
     },
     {
         "url": "manifest.json",
-        "revision": "388cd45047e56f474a8e63245c0c2b8d"
+        "revision": "5fe725a2871fa2c9cb4253194ffb19f9"
     },
     {
         "url": "offline.html",
