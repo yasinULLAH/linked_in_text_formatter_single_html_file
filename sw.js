@@ -13,22 +13,6 @@ if (workbox) {
 
     workbox.precaching.precacheAndRoute([
     {
-        "url": "index.html",
-        "revision": "4ecc8bdb891022e5f00322d76ecca4db"
-    },
-    {
-        "url": "manifest.json",
-        "revision": "8611f784b514dde3207ccdb9b2ed8ab4"
-    },
-    {
-        "url": "offline.html",
-        "revision": "64a350ab650c58cce464e72add16d5e5"
-    },
-    {
-        "url": "assets/js/pwa-register.js",
-        "revision": "9ffe219db9e4095ca6e1c998c569b16f"
-    },
-    {
         "url": "assets/icons/icon-72.png",
         "revision": "d7e2fea916659bbf271b4632f028fed5"
     },
@@ -65,20 +49,36 @@ if (workbox) {
         "revision": "7cbcf8be98d3ce63133537d07504db0f"
     },
     {
-        "url": "assets/fonts/NotoNastaliqUrdu-Regular.ttf",
-        "revision": "4537f856ebf024967b0314068f623d4d"
+        "url": "index.html",
+        "revision": "978cf376977c33a174b8ddaf54184f46"
+    },
+    {
+        "url": "manifest.json",
+        "revision": "388cd45047e56f474a8e63245c0c2b8d"
+    },
+    {
+        "url": "offline.html",
+        "revision": "738387a8e24b4eea9a498139f971d266"
+    },
+    {
+        "url": "assets/fonts/NotoNastaliqUrdu-Bold.ttf",
+        "revision": "0204aebe7b41dc5091f28628d427e455"
     },
     {
         "url": "assets/fonts/NotoNastaliqUrdu-Medium.ttf",
         "revision": "98d52a2c6f7a8d671f352145d2205c56"
     },
     {
+        "url": "assets/fonts/NotoNastaliqUrdu-Regular.ttf",
+        "revision": "4537f856ebf024967b0314068f623d4d"
+    },
+    {
         "url": "assets/fonts/NotoNastaliqUrdu-SemiBold.ttf",
         "revision": "c01bbd4250a9d3547a7df33f510e3370"
     },
     {
-        "url": "assets/fonts/NotoNastaliqUrdu-Bold.ttf",
-        "revision": "0204aebe7b41dc5091f28628d427e455"
+        "url": "assets/js/pwa-register.js",
+        "revision": "9ffe219db9e4095ca6e1c998c569b16f"
     }
 ]);
 
@@ -97,6 +97,7 @@ if (workbox) {
 
     workbox.routing.registerRoute(
         ({url}) => url.origin === 'https://storage.googleapis.com' ||
+                   url.hostname === 'unpkg.com' ||
                    url.hostname === 'cdn.jsdelivr.net' ||
                    url.hostname === 'cdnjs.cloudflare.com' ||
                    url.hostname === 'cdn.tailwindcss.com' ||
