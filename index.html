@@ -42,8 +42,25 @@
   <script src="https://cdn.jsdelivr.net/npm/compromise@14.13.0/builds/compromise.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js"></script>
+  <script defer src="https://js.puter.com/v2/"></script>
 
   <style>
+    @font-face {
+      font-family: 'Noto Nastaliq Urdu';
+      src: url('assets/fonts/NotoNastaliqUrdu-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Noto Nastaliq Urdu';
+      src: url('assets/fonts/NotoNastaliqUrdu-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --font-primary: 'Inter', Calibri, system-ui, -apple-system, sans-serif;
       --font-urdu: 'Noto Nastaliq Urdu', Calibri, serif;
@@ -257,6 +274,243 @@
       min-height: 0 !important;
       resize: none;
     }
+
+    .composer-fullscreen #editor-surface {
+      flex: 1 1 0%;
+      min-height: 0 !important;
+    }
+
+    body.drag-active::after {
+      content: 'Drop .md or .txt file to load';
+      position: fixed;
+      inset: 16px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(10, 102, 194, 0.12);
+      border: 3px dashed #0a66c2;
+      border-radius: 1.25rem;
+      backdrop-filter: blur(4px);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0a66c2;
+      pointer-events: none;
+    }
+
+    html.dark body.drag-active::after {
+      background: rgba(59, 130, 246, 0.16);
+      border-color: #60a5fa;
+      color: #93c5fd;
+    }
+
+    .md-preview-surface {
+      font-family: var(--font-primary), var(--font-urdu);
+      line-height: 1.7;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .md-preview-surface[dir="rtl"] {
+      direction: rtl;
+      text-align: right;
+      line-height: 2;
+      font-family: var(--font-urdu), var(--font-primary);
+    }
+
+    .md-preview-surface[dir="ltr"] {
+      direction: ltr;
+      text-align: left;
+      line-height: 1.65;
+    }
+
+    .md-preview-surface .opp-dir-div {
+      padding: 0.65em 1em;
+      margin: 0.7em 0;
+      background: #f8fafc;
+      border-radius: 0.6rem;
+      border: 1px solid #e2e8f0;
+    }
+
+    html.dark .md-preview-surface .opp-dir-div {
+      background: #0f172a;
+      border-color: #334155;
+    }
+
+    .md-preview-surface h1,
+    .md-preview-surface h2,
+    .md-preview-surface h3,
+    .md-preview-surface h4,
+    .md-preview-surface h5,
+    .md-preview-surface h6 {
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 1em 0 0.4em;
+    }
+
+    .md-preview-surface h1 { font-size: 1.55em; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.25em; }
+    .md-preview-surface h2 { font-size: 1.3em; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.2em; }
+    .md-preview-surface h3 { font-size: 1.15em; }
+    .md-preview-surface h4 { font-size: 1.05em; }
+    html.dark .md-preview-surface h1,
+    html.dark .md-preview-surface h2 { border-bottom-color: #334155; }
+
+    .md-preview-surface p { margin: 0.5em 0; }
+    .md-preview-surface ul,
+    .md-preview-surface ol { margin: 0.45em 0; padding-inline-start: 1.5em; }
+    .md-preview-surface ul { list-style: disc; }
+    .md-preview-surface ol { list-style: decimal; }
+    .md-preview-surface li { margin: 0.2em 0; }
+    .md-preview-surface li.task-list-item { list-style: none; margin-inline-start: -1.3em; }
+    .md-preview-surface li.task-list-item input { margin-inline-end: 0.45em; }
+
+    .md-preview-surface blockquote {
+      margin: 0.75em 0;
+      padding: 0.5em 0.9em;
+      background: #f8fafc;
+      color: #475569;
+      border-inline-start: 4px solid #0a66c2;
+      border-radius: 0.35rem;
+    }
+
+    html.dark .md-preview-surface blockquote {
+      background: #1e293b;
+      color: #cbd5e1;
+      border-inline-start-color: #60a5fa;
+    }
+
+    .md-preview-surface code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: #f1f5f9;
+      padding: 0.15em 0.4em;
+      border-radius: 0.3rem;
+      font-size: 0.88em;
+      unicode-bidi: embed;
+    }
+
+    html.dark .md-preview-surface code {
+      background: #1e293b;
+    }
+
+    .md-preview-surface pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 0.6rem;
+      padding: 0.85em 1em;
+      overflow-x: auto;
+      margin: 0.75em 0;
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: embed;
+    }
+
+    .md-preview-surface pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: 0.85em;
+    }
+
+    .md-preview-surface table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 0.75em 0;
+      font-size: 0.9em;
+    }
+
+    .md-preview-surface th,
+    .md-preview-surface td {
+      border: 1px solid #cbd5e1;
+      padding: 0.45em 0.7em;
+      text-align: start;
+    }
+
+    html.dark .md-preview-surface th,
+    html.dark .md-preview-surface td {
+      border-color: #334155;
+    }
+
+    .md-preview-surface th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+
+    html.dark .md-preview-surface th {
+      background: #1e293b;
+    }
+
+    .md-preview-surface hr {
+      border: none;
+      height: 1px;
+      background: #cbd5e1;
+      margin: 1.25em 0;
+    }
+
+    html.dark .md-preview-surface hr {
+      background: #334155;
+    }
+
+    .md-preview-surface a {
+      color: #0a66c2;
+      text-decoration: underline;
+    }
+
+    html.dark .md-preview-surface a {
+      color: #60a5fa;
+    }
+
+    .md-preview-surface img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 0.5rem;
+      margin: 0.5em 0;
+    }
+
+    .md-preview-surface mark {
+      background: #fef08a;
+      padding: 0 3px;
+      border-radius: 2px;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      header,
+      #workspace-left,
+      #workspace-splitter,
+      #preview-header-bar,
+      #preview-actions-bar,
+      #export-backup-card,
+      #read-more-hint,
+      #toast-container,
+      .modal-backdrop {
+        display: none !important;
+      }
+      main,
+      #workspace-grid,
+      #workspace-right,
+      #preview-card,
+      #preview-viewport {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+      }
+      .md-preview-surface pre {
+        white-space: pre-wrap;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc !important;
+        color: #0f172a !important;
+      }
+    }
   </style>
   <link rel="manifest" href="manifest.json">
 </head>
@@ -292,6 +546,12 @@
           <span id="draft-count-badge" class="text-[11px] px-1.5 py-0.2 rounded-full bg-linkedin-100 dark:bg-linkedin-700/50 text-linkedin-700 dark:text-blue-200 font-bold">0</span>
         </button>
 
+        <button type="button" id="history-btn" class="header-icon-btn" title="Version History (IndexedDB)">
+          <i data-lucide="history" class="w-4 h-4"></i>
+          <span class="hidden lg:inline">History</span>
+          <span id="history-count-badge" class="text-[11px] px-1.5 py-0.2 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold">0</span>
+        </button>
+
         <button type="button" id="open-templates-btn" class="header-icon-btn" title="Templates, Hooks &amp; CTAs">
           <i data-lucide="sparkles" class="w-4 h-4"></i>
           <span class="hidden lg:inline">Library</span>
@@ -310,6 +570,10 @@
 
         <button type="button" id="symbol-crud-btn" class="header-icon-btn" title="Manage Flower Mode Symbols">
           <i data-lucide="palette" class="w-4 h-4"></i>
+        </button>
+
+        <button type="button" id="markdown-help-btn" class="header-icon-btn hidden sm:inline-flex" title="Markdown &amp; Urdu RTL Guide">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
         </button>
 
         <button type="button" id="shortcuts-btn" class="header-icon-btn hidden sm:inline-flex" title="Keyboard Shortcuts">
@@ -333,10 +597,10 @@
 
   <!-- Main Workspace -->
   <main class="max-w-[1440px] mx-auto px-3 sm:px-5 py-4 sm:py-5">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+    <div id="workspace-grid" class="flex flex-col lg:flex-row gap-5 lg:gap-0 items-start">
 
       <!-- LEFT COLUMN: Editor, Formatting Toolbar & Live Analytics (7 cols) -->
-      <section class="lg:col-span-7 flex flex-col gap-4">
+      <section id="workspace-left" class="w-full lg:w-[58%] lg:min-w-[360px] flex flex-col gap-4">
         <div id="composer-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
           <!-- Editor Header + Quick Actions -->
           <div class="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-900">
@@ -345,6 +609,12 @@
               <span id="autosave-status" class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400"></span>
             </div>
             <div class="flex items-center gap-1.5">
+              <button type="button" id="ai-rewrite-btn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white shadow-sm transition cursor-pointer" title="AI Rewrite &amp; Fix Coach Issues with Puter (Ctrl+Shift+A)">
+                <i data-lucide="wand-sparkles" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">AI Rewrite</span>
+              </button>
+              <button type="button" id="dir-toggle-btn" class="tool-btn text-xs gap-1" title="Cycle Text Direction (Auto / RTL / LTR)">
+                <i data-lucide="arrow-left-right" class="w-3.5 h-3.5"></i><span id="dir-toggle-label">Auto</span>
+              </button>
               <button type="button" id="composer-fullscreen-btn" class="tool-btn text-xs gap-1" title="Expand Composer Full Screen (Ctrl+Shift+F)" aria-label="Expand Composer Full Screen">
                 <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Expand</span>
               </button>
@@ -383,11 +653,20 @@
             <div class="flex items-center gap-0.5 pr-2 border-r border-slate-200 dark:border-slate-700">
               <button type="button" class="tool-btn" data-format="h1" title="Heading 1 (# )"><i data-lucide="heading-1" class="w-4 h-4"></i></button>
               <button type="button" class="tool-btn" data-format="h2" title="Heading 2 (## )"><i data-lucide="heading-2" class="w-4 h-4"></i></button>
+              <button type="button" class="tool-btn" data-format="h3" title="Heading 3 (### )"><i data-lucide="heading-3" class="w-4 h-4"></i></button>
               <button type="button" class="tool-btn" data-format="quote" title="Blockquote (> )"><i data-lucide="quote" class="w-4 h-4"></i></button>
               <button type="button" class="tool-btn" data-format="bullet" title="Bullet List"><i data-lucide="list" class="w-4 h-4"></i></button>
               <button type="button" class="tool-btn" data-format="number" title="Numbered List (Circled 1-20)"><i data-lucide="list-ordered" class="w-4 h-4"></i></button>
               <button type="button" class="tool-btn" data-format="checklist" title="Checklist (✅)"><i data-lucide="check-square" class="w-4 h-4"></i></button>
               <button type="button" class="tool-btn" data-format="divider" title="Insert Divider Line"><i data-lucide="minus" class="w-4 h-4"></i></button>
+            </div>
+
+            <div class="flex items-center gap-0.5 pr-2 border-r border-slate-200 dark:border-slate-700">
+              <button type="button" class="tool-btn" data-format="codeblock" title="Code Block (```)"><i data-lucide="square-code" class="w-4 h-4"></i></button>
+              <button type="button" class="tool-btn" data-format="link" title="Insert Link ([text](url))"><i data-lucide="link" class="w-4 h-4"></i></button>
+              <button type="button" class="tool-btn" data-format="image" title="Insert Image (![alt](url))"><i data-lucide="image" class="w-4 h-4"></i></button>
+              <button type="button" class="tool-btn" data-format="table" title="Insert Markdown Table"><i data-lucide="table" class="w-4 h-4"></i></button>
+              <button type="button" class="tool-btn" id="opp-dir-btn" title="Insert Opposite Direction Block (Ctrl+Shift+O)"><i data-lucide="pilcrow" class="w-4 h-4"></i></button>
             </div>
 
             <!-- Utilities -->
@@ -428,13 +707,16 @@
           </div>
 
           <!-- Textarea -->
-          <textarea
-            id="input-text"
-            dir="auto"
-            rows="13"
-            class="w-full min-h-[300px] sm:min-h-[360px] p-4 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-[15px] focus:outline-none resize-y placeholder:text-slate-400 dark:placeholder:text-slate-500"
-            placeholder="Write your LinkedIn post here...&#10;&#10;Tips: Use **bold**, *italic*, ***bold italic***, __underline__, ~~strike~~, `code`, # Heading, > Quote, or - Bullet list. Supports English &amp; Urdu RTL seamlessly."
-          ></textarea>
+          <div id="editor-surface" class="flex w-full min-h-[300px] sm:min-h-[360px] bg-white dark:bg-slate-900">
+            <div id="editor-line-numbers" class="hidden py-4 px-2.5 text-xs font-mono text-slate-400 dark:text-slate-600 bg-slate-50 dark:bg-slate-900/80 border-r border-slate-200 dark:border-slate-800 select-none overflow-hidden text-right shrink-0 min-w-[40px]" aria-hidden="true"></div>
+            <textarea
+              id="input-text"
+              dir="auto"
+              rows="13"
+              class="flex-1 min-w-0 min-h-[300px] sm:min-h-[360px] p-4 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-[15px] focus:outline-none resize-y placeholder:text-slate-400 dark:placeholder:text-slate-500"
+              placeholder="Write your LinkedIn post or Urdu/English Markdown here...&#10;&#10;Tips: Use **bold**, *italic*, ***bold italic***, __underline__, ~~strike~~, `code`, # Heading, > Quote, tables, or ,,, for opposite-direction RTL/LTR blocks."
+            ></textarea>
+          </div>
 
           <!-- Character Progress & Live Metrics Footer -->
           <div class="px-4 py-2.5 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800">
@@ -446,6 +728,7 @@
                 <span id="char-count" class="font-semibold text-slate-700 dark:text-slate-200">0 / 3,000 chars</span>
                 <span id="word-count">0 words</span>
                 <span id="line-count">0 lines</span>
+                <span id="para-count">0 paras</span>
                 <span id="reading-time">0s read</span>
                 <span id="hashtag-count">0 hashtags</span>
               </div>
@@ -463,7 +746,12 @@
                 <i data-lucide="gauge" class="w-4 h-4 text-linkedin-600 dark:text-blue-400"></i>
                 <h2 class="text-sm font-bold text-slate-800 dark:text-slate-100">Post Quality Coach</h2>
               </div>
-              <span id="quality-score-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0 / 100</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="ai-fix-coach-btn" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 hover:bg-violet-200 dark:hover:bg-violet-800/60 transition cursor-pointer" title="Fix Quality Coach issues using free Puter AI">
+                  <i data-lucide="wand-sparkles" class="w-3 h-3"></i> AI Fix
+                </button>
+                <span id="quality-score-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0 / 100</span>
+              </div>
             </div>
             <div id="quality-checklist" class="space-y-1.5 text-xs"></div>
           </div>
@@ -484,24 +772,36 @@
         </div>
       </section>
 
+      <div id="workspace-splitter" class="hidden lg:flex w-3 self-stretch items-center justify-center cursor-col-resize select-none group shrink-0 px-0.5" title="Drag to resize editor and preview">
+        <div class="w-1 h-24 rounded-full bg-slate-200 dark:bg-slate-700 group-hover:bg-linkedin-500 transition-colors"></div>
+      </div>
+
       <!-- RIGHT COLUMN: Authentic LinkedIn Preview, Multi-Platform Copy & Export (5 cols) -->
-      <section class="lg:col-span-5 flex flex-col gap-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
+      <section id="workspace-right" class="w-full lg:flex-1 lg:min-w-[340px] flex flex-col gap-4">
+        <div id="preview-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
           <!-- Preview Header & Mode Tabs -->
-          <div class="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-900">
-            <div class="inline-flex rounded-lg bg-slate-200/70 dark:bg-slate-800 p-0.5 text-xs font-semibold">
+          <div id="preview-header-bar" class="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-900">
+            <div class="inline-flex flex-wrap rounded-lg bg-slate-200/70 dark:bg-slate-800 p-0.5 text-xs font-semibold">
               <button type="button" class="preview-tab px-2.5 py-1 rounded-md bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm" data-view="feed">Feed Card</button>
               <button type="button" class="preview-tab px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-400" data-view="raw">Raw Text</button>
+              <button type="button" class="preview-tab px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-400" data-view="markdown">Markdown</button>
               <button type="button" class="preview-tab px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-400" data-view="carousel">Thread / Slides</button>
             </div>
-            <div id="device-toggle-group" class="inline-flex items-center gap-1">
-              <button type="button" class="device-btn tool-btn tool-btn-active" data-device="desktop" title="Desktop Feed Width"><i data-lucide="monitor" class="w-4 h-4"></i></button>
-              <button type="button" class="device-btn tool-btn" data-device="mobile" title="Mobile Feed Width"><i data-lucide="smartphone" class="w-4 h-4"></i></button>
+            <div class="inline-flex items-center gap-1">
+              <div id="device-toggle-group" class="inline-flex items-center gap-1">
+                <button type="button" class="device-btn tool-btn tool-btn-active" data-device="desktop" title="Desktop Feed Width"><i data-lucide="monitor" class="w-4 h-4"></i></button>
+                <button type="button" class="device-btn tool-btn" data-device="mobile" title="Mobile Feed Width"><i data-lucide="smartphone" class="w-4 h-4"></i></button>
+              </div>
+              <div id="markdown-preview-actions" class="hidden inline-flex items-center gap-1">
+                <button type="button" id="copy-markdown-html-btn" class="tool-btn text-xs gap-1" title="Copy Rendered HTML"><i data-lucide="code-2" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Copy HTML</span></button>
+                <button type="button" id="view-html-btn" class="tool-btn" title="View HTML Source (Ctrl+H)"><i data-lucide="file-code" class="w-3.5 h-3.5"></i></button>
+              </div>
+              <button type="button" id="preview-print-btn" class="tool-btn" title="Print / Save as PDF (Ctrl+P)"><i data-lucide="printer" class="w-3.5 h-3.5"></i></button>
             </div>
           </div>
 
           <!-- Preview Viewport -->
-          <div class="p-4 bg-slate-100/80 dark:bg-slate-950/60 min-h-[340px] max-h-[520px] overflow-y-auto flex justify-center">
+          <div id="preview-viewport" class="p-4 bg-slate-100/80 dark:bg-slate-950/60 min-h-[340px] max-h-[520px] overflow-y-auto flex justify-center">
             <!-- 1. Authentic LinkedIn Feed Card -->
             <div id="preview-feed-wrapper" class="w-full transition-all duration-200">
               <article id="linkedin-card-capture" class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
@@ -556,6 +856,10 @@
               <div id="output-preview" class="preview-content post-text-surface w-full min-h-[280px] p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-100 select-text" dir="auto"></div>
             </div>
 
+            <div id="preview-markdown-wrapper" class="hidden w-full">
+              <div id="output-preview-markdown" class="md-preview-surface w-full min-h-[280px] p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-100 select-text" dir="auto"></div>
+            </div>
+
             <!-- 3. Carousel / Thread Splitter View -->
             <div id="preview-carousel-wrapper" class="hidden w-full space-y-2.5">
               <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
@@ -571,7 +875,7 @@
           </div>
 
           <!-- Primary Action Buttons -->
-          <div class="p-4 border-t border-slate-200 dark:border-slate-800 space-y-3 bg-white dark:bg-slate-900">
+          <div id="preview-actions-bar" class="p-4 border-t border-slate-200 dark:border-slate-800 space-y-3 bg-white dark:bg-slate-900">
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
               <button type="button" id="copy-btn" class="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-sm font-bold bg-linkedin-600 hover:bg-linkedin-700 text-white shadow-sm transition cursor-pointer" title="Copy Formatted Text (Ctrl+Shift+C)">
                 <i data-lucide="clipboard-check" class="w-4 h-4"></i> Copy Post
@@ -618,7 +922,7 @@
         </div>
 
         <!-- Import, Export & Backup Card -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4">
+        <div id="export-backup-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4">
           <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Export, Import &amp; Backup</h2>
           <div class="flex flex-wrap gap-2">
             <!-- Export Dropdown -->
@@ -626,11 +930,14 @@
               <button type="button" id="export-dropdown-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition cursor-pointer">
                 <i data-lucide="download" class="w-3.5 h-3.5"></i> Export As <i data-lucide="chevron-down" class="w-3 h-3"></i>
               </button>
-              <div id="export-options" class="hidden absolute left-0 bottom-full mb-1.5 w-48 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl py-1 z-20">
+              <div id="export-options" class="hidden absolute left-0 bottom-full mb-1.5 w-52 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl py-1 z-20">
                 <button type="button" id="export-txt-btn" class="w-full text-left px-3.5 py-2 text-xs hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2"><i data-lucide="file-text" class="w-3.5 h-3.5"></i> Formatted Text (.txt)</button>
                 <button type="button" id="export-md-btn" class="w-full text-left px-3.5 py-2 text-xs hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2"><i data-lucide="file-code" class="w-3.5 h-3.5"></i> Source Markdown (.md)</button>
-                <button type="button" id="export-png-btn" class="w-full text-left px-3.5 py-2 text-xs hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2"><i data-lucide="image" class="w-3.5 h-3.5"></i> Post Card Image (.png)</button>
-                <button type="button" id="export-pdf-all-btn" class="w-full text-left px-3.5 py-2 text-xs hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2 border-t border-slate-100 dark:border-slate-700 mt-1 pt-2"><i data-lucide="file-type" class="w-3.5 h-3.5"></i> All Drafts (.pdf)</button>
+                <button type="button" id="export-html-btn" class="w-full text-left px-3.5 py-2 text-xs hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2"><i data-lucide="globe" class="w-3.5 h-3.5"></i> Styled HTML (.html)</button>
+                <button type="button" id="open-html-modal-btn" class="w-full text-left px-3.5 py-2 text-xs hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2"><i data-lucide="code-2" class="w-3.5 h-3.5"></i> View / Copy HTML</button>
+                <button type="button" id="export-png-btn" class="w-full text-left px-3.5 py-2 text-xs hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2"><i data-lucide="image" class="w-3.5 h-3.5"></i> Preview Image (.png)</button>
+                <button type="button" id="print-pdf-btn" class="w-full text-left px-3.5 py-2 text-xs hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2 border-t border-slate-100 dark:border-slate-700 mt-1 pt-2"><i data-lucide="printer" class="w-3.5 h-3.5"></i> Print / Save PDF (Urdu OK)</button>
+                <button type="button" id="export-pdf-all-btn" class="w-full text-left px-3.5 py-2 text-xs hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2"><i data-lucide="file-type" class="w-3.5 h-3.5"></i> All Drafts (.pdf)</button>
               </div>
             </div>
 
@@ -638,6 +945,10 @@
               <i data-lucide="upload" class="w-3.5 h-3.5"></i> Import .txt/.md
             </button>
             <input type="file" id="import-file" accept=".txt,.md" class="hidden" />
+
+            <button type="button" id="open-url-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition cursor-pointer">
+              <i data-lucide="link-2" class="w-3.5 h-3.5"></i> Open URL
+            </button>
 
             <button type="button" id="backup-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition cursor-pointer">
               <i data-lucide="cloud-download" class="w-3.5 h-3.5"></i> Backup All
@@ -933,6 +1244,42 @@
           </label>
         </div>
 
+        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Display, RTL &amp; Markdown</h4>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="setting-font-size" class="block text-xs font-semibold mb-1">Editor Font Size (px)</label>
+              <input type="number" id="setting-font-size" min="12" max="28" value="15" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
+            </div>
+            <div>
+              <label for="setting-line-height" class="block text-xs font-semibold mb-1">Line Height</label>
+              <input type="number" id="setting-line-height" min="1.2" max="2.6" step="0.1" value="1.6" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
+            </div>
+          </div>
+          <div>
+            <label for="setting-text-dir" class="block text-xs font-semibold mb-1">Text Direction</label>
+            <select id="setting-text-dir" class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+              <option value="auto">Auto (Detect English / Urdu)</option>
+              <option value="rtl">RTL (Urdu / Arabic)</option>
+              <option value="ltr">LTR (English)</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-300">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="setting-word-wrap" class="rounded" checked /> Word Wrap
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="setting-line-numbers" class="rounded" /> Line Numbers
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="setting-scroll-sync" class="rounded" checked /> Scroll Sync
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="setting-urdu-font" class="rounded" checked /> Urdu Nastaliq Font
+            </label>
+          </div>
+        </div>
+
         <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <button type="button" id="reset-all-data-btn" class="text-xs font-semibold text-rose-600 hover:underline">Reset All Data</button>
           <button type="button" id="save-settings-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-linkedin-600 hover:bg-linkedin-700 text-white">Save Settings</button>
@@ -957,6 +1304,10 @@
         <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800"><span>Save / Update Draft</span><kbd class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">Ctrl + S</kbd></div>
         <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800"><span>Find &amp; Replace</span><kbd class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">Ctrl + F</kbd></div>
         <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800"><span>Expand Composer Full Screen</span><kbd class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">Ctrl + Shift + F</kbd></div>
+        <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800"><span>AI Rewrite &amp; Fix Issues</span><kbd class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">Ctrl + Shift + A</kbd></div>
+        <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800"><span>Opposite Direction Block</span><kbd class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">Ctrl + Shift + O</kbd></div>
+        <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800"><span>View / Copy HTML</span><kbd class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">Ctrl + H</kbd></div>
+        <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800"><span>Print / Save as PDF</span><kbd class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">Ctrl + P</kbd></div>
         <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800"><span>Copy Formatted Post</span><kbd class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">Ctrl + Shift + C</kbd></div>
         <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800"><span>Open Draft Manager</span><kbd class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">Ctrl + Shift + D</kbd></div>
         <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800"><span>Open Replacements</span><kbd class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">Ctrl + Shift + R</kbd></div>
@@ -976,6 +1327,228 @@
       <div class="px-5 py-3 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
         <button type="button" id="confirm-cancel-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600">Cancel</button>
         <button type="button" id="confirm-ok-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="history-modal" class="modal-backdrop fixed inset-0 bg-slate-950/60 hidden items-center justify-center z-50 p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-4xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <h3 class="text-lg font-bold">Version History <span id="history-total-label" class="text-xs font-normal text-slate-400">(0)</span></h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Automatic IndexedDB snapshots every 30s plus manual checkpoints.</p>
+        </div>
+        <button type="button" class="modal-close-btn tool-btn" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-2 bg-slate-50 dark:bg-slate-900/60">
+        <div class="relative flex-1 min-w-[180px]">
+          <i data-lucide="search" class="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <input type="text" id="history-search-input" placeholder="Search saved versions..." class="w-full pl-8 pr-3 py-1.5 text-sm rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-linkedin-500" />
+        </div>
+        <button type="button" id="history-save-now-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-linkedin-600 hover:bg-linkedin-700 text-white">Save Snapshot Now</button>
+        <button type="button" id="history-export-btn" class="tool-btn text-xs gap-1"><i data-lucide="download" class="w-3.5 h-3.5"></i> Export</button>
+        <button type="button" id="history-import-btn" class="tool-btn text-xs gap-1"><i data-lucide="upload" class="w-3.5 h-3.5"></i> Import</button>
+        <input type="file" id="history-import-file" accept=".json" class="hidden" />
+        <button type="button" id="history-clear-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 hover:bg-rose-100">Clear All</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 flex-1 overflow-hidden">
+        <div id="history-list" class="p-4 overflow-y-auto space-y-2 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-800"></div>
+        <div class="p-4 overflow-y-auto flex flex-col bg-slate-50/60 dark:bg-slate-950/40">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Snapshot Preview</span>
+            <button type="button" id="history-restore-selected-btn" class="hidden px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white">Restore Version</button>
+          </div>
+          <div id="history-preview-box" class="flex-1 p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm whitespace-pre-wrap overflow-y-auto text-slate-700 dark:text-slate-200" dir="auto">Select a snapshot on the left to preview it.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="opp-dir-modal" class="modal-backdrop fixed inset-0 bg-slate-950/60 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-lg overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+        <h3 class="text-base font-bold">Opposite Direction Block</h3>
+        <button type="button" class="modal-close-btn tool-btn" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="p-5 space-y-3">
+        <p class="text-xs text-slate-500 dark:text-slate-400">Embed an English/LTR block inside an Urdu/RTL document (or vice versa) using triple commas <code>,,,</code>.</p>
+        <textarea id="opp-dir-textarea" rows="5" dir="auto" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-linkedin-500" placeholder="Type or paste opposite-direction text here..."></textarea>
+        <div class="flex justify-end gap-2">
+          <button type="button" class="modal-close-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-700">Cancel</button>
+          <button type="button" id="insert-opp-dir-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-linkedin-600 hover:bg-linkedin-700 text-white">Insert Block</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="html-output-modal" class="modal-backdrop fixed inset-0 bg-slate-950/60 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+        <h3 class="text-base font-bold">Rendered HTML Output</h3>
+        <button type="button" class="modal-close-btn tool-btn" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="p-5 flex-1 overflow-hidden flex flex-col">
+        <textarea id="html-output-textarea" readonly dir="ltr" rows="14" class="w-full flex-1 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-xs focus:outline-none"></textarea>
+      </div>
+      <div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
+        <button type="button" id="html-modal-download-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600">Download .html</button>
+        <button type="button" id="html-modal-copy-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-linkedin-600 hover:bg-linkedin-700 text-white">Copy HTML</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="open-url-modal" class="modal-backdrop fixed inset-0 bg-slate-950/60 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+        <h3 class="text-base font-bold">Load Markdown / Text from URL</h3>
+        <button type="button" class="modal-close-btn tool-btn" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="open-url-form" class="p-5 space-y-3">
+        <div>
+          <label for="open-url-input" class="block text-xs font-semibold mb-1">Raw File URL (.md or .txt)</label>
+          <input type="url" id="open-url-input" required placeholder="https://raw.githubusercontent.com/..." class="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-linkedin-500" />
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" class="modal-close-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-700">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-linkedin-600 hover:bg-linkedin-700 text-white">Load URL</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="markdown-help-modal" class="modal-backdrop fixed inset-0 bg-slate-950/60 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-xl max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+        <h3 class="text-base font-bold">Markdown &amp; Urdu RTL Guide</h3>
+        <button type="button" class="modal-close-btn tool-btn" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-3 text-xs leading-relaxed">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70"><strong>**Bold**</strong> / <strong>*Italic*</strong> / <strong>~~Strike~~</strong> / <strong>__Underline__</strong></div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70"><strong># H1</strong>, <strong>## H2</strong>, <strong>### H3</strong>, <strong>&gt; Quote</strong></div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70"><strong>- Bullet</strong>, <strong>1. Numbered</strong>, <strong>- [x] Checklist</strong></div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70"><strong>`inline code`</strong>, <strong>```code block```</strong>, <strong>[link](url)</strong></div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 space-y-1.5">
+          <p class="font-bold text-linkedin-700 dark:text-blue-300">Mixed Urdu / English Direction Blocks (Urdown Syntax)</p>
+          <p>Wrap opposite-direction text in triple commas <code>,,,</code> or shortcodes <code>{{% ltr %}}...{{% \ltr %}}</code> / <code>{{% rtl %}}...{{% \rtl %}}</code>:</p>
+          <pre class="p-2.5 rounded-lg bg-white dark:bg-slate-900 font-mono text-[11px] overflow-x-auto" dir="ltr">یہ اردو متن ہے۔
+,,,
+This English block renders LTR inside Markdown preview.
+,,,</pre>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 space-y-1">
+          <p class="font-bold">URL Parameters &amp; Drag-and-Drop</p>
+          <p>Drop any <code>.md</code> or <code>.txt</code> file directly onto the window to load it, or open with <code>?src=URL&amp;dir=rtl&amp;theme=dark</code>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ai-rewrite-modal" class="modal-backdrop fixed inset-0 bg-slate-950/60 hidden items-center justify-center z-50 p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white flex items-center justify-center shrink-0">
+            <i data-lucide="wand-sparkles" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold">AI Rewrite &amp; Quality Fixer <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 ml-1">Free via Puter</span></h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Automatically detects &amp; fixes Post Quality Coach warnings, length limits, hooks, spacing, hashtags, and CTAs.</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn tool-btn" aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Current Coach Diagnostics</span>
+              <span id="ai-before-score-badge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700">0 / 100</span>
+              <span id="ai-before-meta" class="text-[11px] text-slate-500 dark:text-slate-400"></span>
+            </div>
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-violet-700 dark:text-violet-300 cursor-pointer">
+              <input type="checkbox" id="ai-fix-all-issues" class="rounded" checked /> Fix all detected issues automatically
+            </label>
+          </div>
+          <div id="ai-before-issues-list" class="flex flex-wrap gap-1.5 text-xs"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div>
+            <label for="ai-rewrite-mode" class="block font-semibold mb-1">Rewrite Goal</label>
+            <select id="ai-rewrite-mode" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+              <option value="fix_coach">Fix All Coach Issues (100/100)</option>
+              <option value="viral">Make Viral &amp; Punchy</option>
+              <option value="professional">Professional &amp; Executive</option>
+              <option value="shorten">Shorten &amp; Trim (&lt; 1,500 chars)</option>
+              <option value="expand">Expand &amp; Structure</option>
+              <option value="bilingual">Urdu / Bilingual Polish</option>
+              <option value="grammar">Grammar &amp; Clarity Only</option>
+            </select>
+          </div>
+          <div>
+            <label for="ai-rewrite-tone" class="block font-semibold mb-1">Tone</label>
+            <select id="ai-rewrite-tone" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+              <option value="original">Keep Original Voice</option>
+              <option value="professional">Professional</option>
+              <option value="conversational">Conversational</option>
+              <option value="storytelling">Storytelling</option>
+              <option value="bold">Bold / Contrarian</option>
+              <option value="educational">Educational</option>
+            </select>
+          </div>
+          <div>
+            <label for="ai-rewrite-lang" class="block font-semibold mb-1">Language</label>
+            <select id="ai-rewrite-lang" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+              <option value="same">Same as Input</option>
+              <option value="english">English</option>
+              <option value="urdu">Urdu (اُردو)</option>
+              <option value="bilingual">Bilingual (Urdu + English)</option>
+            </select>
+          </div>
+          <div>
+            <label for="ai-model-select" class="block font-semibold mb-1">Puter Model (Free / Cheapest)</label>
+            <select id="ai-model-select" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+              <option value="auto">Auto (Best Free / Ultra-Cheap)</option>
+              <option value="gpt-5.4-nano">gpt-5.4-nano (Default Ultra-Cheap)</option>
+              <option value="gpt-4o-mini">gpt-4o-mini (Fast &amp; Cheap)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="ai-custom-instructions" class="block text-xs font-semibold mb-1">Extra Instructions (Optional)</label>
+          <input type="text" id="ai-custom-instructions" placeholder="e.g., Target senior developers, keep the quote, max 1,200 chars, use 3 hashtags..." class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="ai-status-msg" class="text-xs text-slate-500 dark:text-slate-400">Ready. Runs directly in your browser via Puter.js (no API key needed).</span>
+          <button type="button" id="ai-run-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white shadow-sm transition cursor-pointer">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Generate Rewrite
+          </button>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Rewritten Result (Editable)</span>
+            <div class="flex items-center gap-2">
+              <span id="ai-after-meta" class="text-[11px] text-slate-500 dark:text-slate-400"></span>
+              <span id="ai-after-score-badge" class="hidden text-xs font-bold px-2 py-0.5 rounded-full"></span>
+            </div>
+          </div>
+          <textarea id="ai-output-text" rows="9" dir="auto" class="w-full p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" placeholder="Your AI-rewritten post will appear here..."></textarea>
+          <div id="ai-after-checks" class="flex flex-wrap gap-1.5 text-[11px]"></div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-[11px] text-slate-400">Applying saves a snapshot of your original text to Version History first.</span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="ai-copy-result-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600">Copy Formatted</button>
+          <button type="button" id="ai-apply-btn" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white">Apply to Composer</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1193,6 +1766,13 @@
         authorName: 'Yasin Ullah',
         authorHeadline: 'Software Engineer & Digital Creator',
         replaceEmDash: true,
+        fontSize: 15,
+        lineHeight: 1.6,
+        textDirection: 'auto',
+        wordWrap: true,
+        lineNumbers: false,
+        scrollSync: true,
+        urduFont: true,
       };
 
       const DEFAULT_SYMBOLS = [
@@ -1314,8 +1894,11 @@
 
       // ---------- DOM References ----------
       const inputText = document.getElementById('input-text');
+      const editorLineNumbers = document.getElementById('editor-line-numbers');
+      const previewViewport = document.getElementById('preview-viewport');
       const outputPreviewRaw = document.getElementById('output-preview');
       const outputPreviewFeed = document.getElementById('output-preview-feed');
+      const outputPreviewMarkdown = document.getElementById('output-preview-markdown');
       const toggleSeeMoreBtn = document.getElementById('toggle-see-more-btn');
       const readMoreHint = document.getElementById('read-more-hint');
       const hintThresholdVal = document.getElementById('hint-threshold-val');
@@ -1324,6 +1907,7 @@
       const charProgressBar = document.getElementById('char-progress-bar');
       const wordCountEl = document.getElementById('word-count');
       const lineCountEl = document.getElementById('line-count');
+      const paraCountEl = document.getElementById('para-count');
       const readingTimeEl = document.getElementById('reading-time');
       const hashtagCountEl = document.getElementById('hashtag-count');
       const readabilityScoreEl = document.getElementById('readability-score');
@@ -1337,6 +1921,7 @@
       const activeDraftBadge = document.getElementById('active-draft-badge');
       const activeDraftName = document.getElementById('active-draft-name');
       const draftCountBadge = document.getElementById('draft-count-badge');
+      const historyCountBadge = document.getElementById('history-count-badge');
       const rulesCountBadge = document.getElementById('rules-count-badge');
 
       const saveDraftBtn = document.getElementById('save-draft-btn');
@@ -1348,7 +1933,305 @@
       const fullscreenBtn = document.getElementById('fullscreen-btn');
       const composerCard = document.getElementById('composer-card');
       const composerFullscreenBtn = document.getElementById('composer-fullscreen-btn');
+      const dirToggleBtn = document.getElementById('dir-toggle-btn');
+      const dirToggleLabel = document.getElementById('dir-toggle-label');
       const symbolModeBtn = document.getElementById('symbol-mode-btn');
+
+      const VersionHistoryDB = (() => {
+        const DB_NAME = 'LinkedInStudioHistory';
+        const DB_VERSION = 1;
+        let db = null;
+
+        function open() {
+          if (db) return Promise.resolve(db);
+          return new Promise((resolve, reject) => {
+            if (!window.indexedDB) {
+              reject(new Error('IndexedDB unavailable'));
+              return;
+            }
+            const req = indexedDB.open(DB_NAME, DB_VERSION);
+            req.onupgradeneeded = (e) => {
+              const d = e.target.result;
+              if (!d.objectStoreNames.contains('versions')) {
+                const store = d.createObjectStore('versions', { keyPath: 'id', autoIncrement: true });
+                store.createIndex('timestamp', 'timestamp', { unique: false });
+              }
+            };
+            req.onsuccess = (e) => {
+              db = e.target.result;
+              resolve(db);
+            };
+            req.onerror = (e) => reject(e.target.error);
+          });
+        }
+
+        async function save(entry) {
+          const database = await open();
+          return new Promise((resolve, reject) => {
+            const tx = database.transaction('versions', 'readwrite');
+            const store = tx.objectStore('versions');
+            const req = store.add({
+              timestamp: entry.timestamp || Date.now(),
+              title: entry.title || 'Untitled',
+              content: entry.content || '',
+              wordCount: entry.wordCount || 0,
+              charCount: entry.charCount || 0,
+              direction: entry.direction || 'auto',
+            });
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          });
+        }
+
+        async function getAll(limit = 150) {
+          const database = await open();
+          return new Promise((resolve, reject) => {
+            const tx = database.transaction('versions', 'readonly');
+            const index = tx.objectStore('versions').index('timestamp');
+            const req = index.openCursor(null, 'prev');
+            const results = [];
+            req.onsuccess = (e) => {
+              const cursor = e.target.result;
+              if (cursor && results.length < limit) {
+                results.push(cursor.value);
+                cursor.continue();
+              } else {
+                resolve(results);
+              }
+            };
+            req.onerror = () => reject(req.error);
+          });
+        }
+
+        async function deleteById(id) {
+          const database = await open();
+          return new Promise((resolve, reject) => {
+            const tx = database.transaction('versions', 'readwrite');
+            const req = tx.objectStore('versions').delete(Number(id));
+            req.onsuccess = () => resolve();
+            req.onerror = () => reject(req.error);
+          });
+        }
+
+        async function clearAll() {
+          const database = await open();
+          return new Promise((resolve, reject) => {
+            const tx = database.transaction('versions', 'readwrite');
+            const req = tx.objectStore('versions').clear();
+            req.onsuccess = () => resolve();
+            req.onerror = () => reject(req.error);
+          });
+        }
+
+        async function count() {
+          const database = await open();
+          return new Promise((resolve, reject) => {
+            const tx = database.transaction('versions', 'readonly');
+            const req = tx.objectStore('versions').count();
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          });
+        }
+
+        return { save, getAll, deleteById, clearAll, count };
+      })();
+
+      function detectResolvedDir(text) {
+        const setting = userSettings.textDirection || 'auto';
+        if (setting === 'rtl' || setting === 'ltr') return setting;
+        return /^[\s\d\p{P}\p{S}]*[\u0600-\u06FF]/u.test(text || '') ? 'rtl' : 'ltr';
+      }
+
+      function sanitizeUrl(url) {
+        const trimmed = String(url || '').trim();
+        if (/^(https?:\/\/|mailto:|tel:|\/|\.\/|\.\.\/|#|data:image\/)/i.test(trimmed)) return trimmed;
+        return '#';
+      }
+
+      function renderMarkdownToHtml(text) {
+        if (!text || !text.trim()) return '';
+        const baseDir = detectResolvedDir(text);
+        const oppDir = baseDir === 'rtl' ? 'ltr' : 'rtl';
+        const placeholders = [];
+        const stash = (html) => {
+          const id = `@@MD_BLOCK_${placeholders.length}@@`;
+          placeholders.push(html);
+          return `\n${id}\n`;
+        };
+
+        let src = String(text).replace(/\r\n/g, '\n');
+
+        src = src.replace(/```[\w-]*\n([\s\S]*?)```/g, (_, code) => {
+          return stash(`<pre><code>${escapeHtml(code.replace(/\n$/, ''))}</code></pre>`);
+        });
+
+        src = src.replace(/(?:^|\n)[,،]{3}\n([\s\S]*?)\n[,،]{3}(?=\n|$)/g, (_, inner) => {
+          return stash(`<div dir="${oppDir}" class="opp-dir-div">${renderMarkdownToHtml(inner)}</div>`);
+        });
+
+        src = src.replace(/\{\{%\s*rtl\s*%\}\}([\s\S]*?)\{\{%\s*\\rtl\s*%\}\}/gi, (_, inner) => {
+          return stash(`<div dir="rtl" class="opp-dir-div">${renderMarkdownToHtml(inner)}</div>`);
+        });
+
+        src = src.replace(/\{\{%\s*ltr\s*%\}\}([\s\S]*?)\{\{%\s*\\ltr\s*%\}\}/gi, (_, inner) => {
+          return stash(`<div dir="ltr" class="opp-dir-div">${renderMarkdownToHtml(inner)}</div>`);
+        });
+
+        const renderInline = (raw) => {
+          const inlineCodes = [];
+          let s = raw.replace(/`([^`]+)`/g, (_, c) => {
+            const idx = inlineCodes.length;
+            inlineCodes.push(`<code>${escapeHtml(c)}</code>`);
+            return `@@INLINE_CODE_${idx}@@`;
+          });
+          s = escapeHtml(s);
+          s = s.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, url) => `<img src="${escapeHtml(sanitizeUrl(url))}" alt="${alt}" />`);
+          s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => `<a href="${escapeHtml(sanitizeUrl(url))}" target="_blank" rel="noopener noreferrer">${label}</a>`);
+          s = s.replace(/\*\*\*([^*]+)\*\*\*/g, '<strong><em>$1</em></strong>');
+          s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+          s = s.replace(/__([^_]+)__/g, '<u>$1</u>');
+          s = s.replace(/~~([^~]+)~~/g, '<del>$1</del>');
+          s = s.replace(/==([^=]+)==/g, '<mark>$1</mark>');
+          s = s.replace(/(^|[^\w])\*([^*]+)\*/g, '$1<em>$2</em>');
+          s = s.replace(/@@INLINE_CODE_(\d+)@@/g, (_, idx) => inlineCodes[parseInt(idx, 10)] || '');
+          return s;
+        };
+
+        const lines = src.split('\n');
+        const out = [];
+        let i = 0;
+
+        while (i < lines.length) {
+          const line = lines[i];
+          const trimmed = line.trim();
+
+          if (!trimmed) {
+            i++;
+            continue;
+          }
+
+          if (/^@@MD_BLOCK_\d+@@$/.test(trimmed)) {
+            const idx = parseInt(trimmed.match(/\d+/)[0], 10);
+            out.push(placeholders[idx] || '');
+            i++;
+            continue;
+          }
+
+          const headingMatch = line.match(/^(#{1,6})\s+(.*)$/);
+          if (headingMatch) {
+            const level = headingMatch[1].length;
+            out.push(`<h${level}>${renderInline(headingMatch[2])}</h${level}>`);
+            i++;
+            continue;
+          }
+
+          if (/^(---|\*\*\*|___)\s*$/.test(trimmed)) {
+            out.push('<hr />');
+            i++;
+            continue;
+          }
+
+          if (trimmed.includes('|') && i + 1 < lines.length && /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/.test(lines[i + 1])) {
+            const parseRow = (r) => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+            const headers = parseRow(line);
+            i += 2;
+            const rows = [];
+            while (i < lines.length && lines[i].includes('|') && lines[i].trim() !== '') {
+              rows.push(parseRow(lines[i]));
+              i++;
+            }
+            const thead = `<thead><tr>${headers.map((h) => `<th>${renderInline(h)}</th>`).join('')}</tr></thead>`;
+            const tbody = rows.length
+              ? `<tbody>${rows.map((r) => `<tr>${headers.map((_, idx) => `<td>${renderInline(r[idx] || '')}</td>`).join('')}</tr>`).join('')}</tbody>`
+              : '';
+            out.push(`<table>${thead}${tbody}</table>`);
+            continue;
+          }
+
+          if (/^>\s?/.test(line)) {
+            const quoteLines = [];
+            while (i < lines.length && /^>\s?/.test(lines[i])) {
+              quoteLines.push(lines[i].replace(/^>\s?/, ''));
+              i++;
+            }
+            out.push(`<blockquote>${quoteLines.map(renderInline).join('<br />')}</blockquote>`);
+            continue;
+          }
+
+          if (/^\s*[-*+]\s+/.test(line)) {
+            const items = [];
+            while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) {
+              const rawItem = lines[i].replace(/^\s*[-*+]\s+/, '');
+              const taskMatch = rawItem.match(/^\[( |x)\]\s+(.*)$/i);
+              if (taskMatch) {
+                const checked = taskMatch[1].toLowerCase() === 'x' ? 'checked' : '';
+                items.push(`<li class="task-list-item"><input type="checkbox" disabled ${checked} />${renderInline(taskMatch[2])}</li>`);
+              } else {
+                items.push(`<li>${renderInline(rawItem)}</li>`);
+              }
+              i++;
+            }
+            out.push(`<ul>${items.join('')}</ul>`);
+            continue;
+          }
+
+          if (/^\s*\d+\.\s+/.test(line)) {
+            const items = [];
+            while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+              items.push(`<li>${renderInline(lines[i].replace(/^\s*\d+\.\s+/, ''))}</li>`);
+              i++;
+            }
+            out.push(`<ol>${items.join('')}</ol>`);
+            continue;
+          }
+
+          const paraLines = [];
+          while (
+            i < lines.length &&
+            lines[i].trim() !== '' &&
+            !/^@@MD_BLOCK_\d+@@$/.test(lines[i].trim()) &&
+            !/^#{1,6}\s+/.test(lines[i]) &&
+            !/^(---|\*\*\*|___)\s*$/.test(lines[i].trim()) &&
+            !/^>\s?/.test(lines[i]) &&
+            !/^\s*[-*+]\s+/.test(lines[i]) &&
+            !/^\s*\d+\.\s+/.test(lines[i])
+          ) {
+            paraLines.push(lines[i]);
+            i++;
+          }
+          out.push(`<p>${paraLines.map(renderInline).join('<br />')}</p>`);
+        }
+
+        return out.join('\n');
+      }
+
+      function buildStandaloneHtmlDoc(rawText) {
+        const dir = detectResolvedDir(rawText);
+        const body = renderMarkdownToHtml(rawText);
+        return `<!DOCTYPE html>
+<html lang="${dir === 'rtl' ? 'ur' : 'en'}" dir="${dir}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(userSettings.authorName || 'LinkedIn Studio Pro')} — Document</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: ${dir === 'rtl' ? "'Noto Nastaliq Urdu', Calibri, serif" : "'Inter', Calibri, sans-serif"}; line-height: ${dir === 'rtl' ? '2' : '1.65'}; max-width: 780px; margin: 2rem auto; padding: 0 1.25rem; color: #0f172a; }
+    .opp-dir-div { padding: 0.7em 1em; margin: 0.8em 0; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; }
+    blockquote { margin: 0.8em 0; padding: 0.5em 1em; background: #f8fafc; border-inline-start: 4px solid #0a66c2; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 1em; border-radius: 8px; overflow-x: auto; direction: ltr; text-align: left; }
+    code { background: #f1f5f9; padding: 0.15em 0.4em; border-radius: 4px; }
+    pre code { background: transparent; padding: 0; }
+    table { border-collapse: collapse; width: 100%; margin: 0.8em 0; }
+    th, td { border: 1px solid #cbd5e1; padding: 0.5em 0.75em; text-align: start; }
+    th { background: #f1f5f9; }
+  ${'<'}/style>
+${'<'}/head>
+<body>
+${body}
+${'<'}/body>
+${'<'}/html>`;
+      }
 
       // ---------- Core Formatter ----------
       function formatText(text) {
@@ -1399,7 +2282,13 @@
           return out;
         };
 
-        const normalized = userSettings.replaceEmDash ? text.replace(/—/g, '-') : text;
+        let normalized = userSettings.replaceEmDash ? text.replace(/—/g, '-') : text;
+        normalized = normalized
+          .replace(/(?:^|\n)[,،]{3}\s*(?=\n|$)/g, '\n')
+          .replace(/\{\{%\s*\\?(?:rtl|ltr)\s*%\}\}/gi, '')
+          .replace(/```[\w-]*\n?/g, '')
+          .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '$1 ($2)')
+          .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1 ($2)');
         const lines = normalized.split(/\r\n|\n/);
         const circled = ['⓪', '①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩', '⑪', '⑫', '⑬', '⑭', '⑮', '⑯', '⑰', '⑱', '⑲', '⑳'];
 
@@ -1529,34 +2418,35 @@
         return unique.slice(0, 8);
       }
 
-      function renderQualityCoach(rawText, formattedText, hashtagCount) {
-        if (!rawText.trim()) {
-          qualityScoreBadge.textContent = '0 / 100';
-          qualityScoreBadge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500';
-          qualityChecklist.innerHTML = '<p class="text-slate-400 italic">Write your post to get live engagement feedback.</p>';
-          return;
+      function evaluatePostQuality(rawText, formattedText, hashtagCount) {
+        if (!rawText || !rawText.trim()) {
+          return { score: 0, checks: [], issues: [], len: 0, hashtagCount: 0, firstLineLen: 0 };
         }
-
         const len = formattedText.length;
         const firstLine = formattedText.split('\n')[0] || '';
         const paragraphs = formattedText.split(/\n\s*\n/).filter((p) => p.trim());
         const hasCTA = /[?؟]|comment|share|repost|thoughts|agree|follow|dm|link|apply/i.test(rawText);
         const checks = [
           {
+            id: 'hook',
             ok: firstLine.length >= 25 && firstLine.length <= 140,
             pts: 25,
             label: firstLine.length >= 25 && firstLine.length <= 140
               ? 'Punchy opening hook'
               : 'Tighten your first line (25–140 chars) for a stronger hook',
+            fixHint: `Rewrite the very first line to be a compelling hook strictly between 25 and 140 characters (currently ${firstLine.length} chars).`,
           },
           {
+            id: 'spacing',
             ok: paragraphs.length >= 2 || len < 180,
             pts: 20,
             label: paragraphs.length >= 2 || len < 180
               ? 'Scannable paragraph spacing'
               : 'Add blank lines between paragraphs for readability',
+            fixHint: 'Break dense text into short, scannable paragraphs separated by blank lines.',
           },
           {
+            id: 'length',
             ok: len >= 150 && len <= 2200,
             pts: 20,
             label: len > 3000
@@ -1564,8 +2454,12 @@
               : len >= 150 && len <= 2200
               ? 'Optimal post length (150–2,200 chars)'
               : 'Sweet spot is 150–2,200 chars for LinkedIn reach',
+            fixHint: len > 2200
+              ? `Condense the post so total length is strictly between 150 and 2,200 characters (never exceed 3,000; currently ${len} chars).`
+              : `Adjust length to fall between 150 and 2,200 characters (currently ${len} chars).`,
           },
           {
+            id: 'hashtags',
             ok: hashtagCount >= 2 && hashtagCount <= 5,
             pts: 20,
             label: hashtagCount >= 2 && hashtagCount <= 5
@@ -1575,17 +2469,41 @@
               : hashtagCount > 5
               ? `Too many hashtags (${hashtagCount}); 3–5 performs best`
               : 'Add 2–4 more hashtags (3–5 is optimal)',
+            fixHint: `Include exactly 3 to 5 relevant hashtags at the end of the post (currently ${hashtagCount} hashtags).`,
           },
           {
+            id: 'cta',
             ok: hasCTA,
             pts: 15,
             label: hasCTA
               ? 'Includes a question or Call-to-Action'
               : 'End with a question or CTA to spark comments',
+            fixHint: 'End with an engaging question or clear Call-to-Action (CTA) inviting comments.',
           },
         ];
-
         const score = checks.reduce((sum, c) => sum + (c.ok ? c.pts : 0), 0);
+        return {
+          score,
+          checks,
+          issues: checks.filter((c) => !c.ok),
+          len,
+          hashtagCount,
+          firstLineLen: firstLine.length,
+        };
+      }
+
+      function renderQualityCoach(rawText, formattedText, hashtagCount) {
+        const aiFixCoachBtn = document.getElementById('ai-fix-coach-btn');
+        if (!rawText.trim()) {
+          qualityScoreBadge.textContent = '0 / 100';
+          qualityScoreBadge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500';
+          qualityChecklist.innerHTML = '<p class="text-slate-400 italic">Write your post to get live engagement feedback.</p>';
+          if (aiFixCoachBtn) aiFixCoachBtn.classList.add('hidden');
+          return;
+        }
+
+        const { score, checks, issues } = evaluatePostQuality(rawText, formattedText, hashtagCount);
+        if (aiFixCoachBtn) aiFixCoachBtn.classList.toggle('hidden', issues.length === 0);
         qualityScoreBadge.textContent = `${score} / 100`;
         qualityScoreBadge.className =
           score >= 80
@@ -1671,9 +2589,16 @@
       function updateOutput() {
         const raw = inputText.value;
         const formatted = formatText(raw);
+        const dirAttr = userSettings.textDirection || 'auto';
+        const resolvedDir = detectResolvedDir(raw);
 
-        // Raw preview
+        inputText.dir = dirAttr;
+        outputPreviewRaw.dir = dirAttr;
+        outputPreviewFeed.dir = dirAttr;
+        outputPreviewMarkdown.dir = resolvedDir;
+
         outputPreviewRaw.textContent = formatted || 'Your formatted LinkedIn post will appear here...';
+        outputPreviewMarkdown.innerHTML = renderMarkdownToHtml(raw) || '<p class="text-slate-400 italic">Write Markdown on the left to preview rich HTML, tables, code blocks, and RTL/LTR Urdu blocks...</p>';
 
         // Feed preview with authentic "...see more" fold
         const threshold = userSettings.readMoreThreshold || 210;
@@ -1712,14 +2637,17 @@
         const charCount = formatted.length;
         const wordCount = raw.trim() ? raw.trim().split(/\s+/).filter(Boolean).length : 0;
         const lineCount = raw ? raw.split(/\r\n|\n/).length : 0;
+        const paraCount = raw.trim() ? raw.split(/\n\s*\n/).filter((p) => p.trim()).length : 0;
         const hashtagCount = (raw.match(/#[\p{L}\p{N}_]+/gu) || []).length;
         const readSecs = Math.max(0, Math.round((wordCount / 200) * 60));
 
         charCountEl.textContent = `${charCount.toLocaleString()} / 3,000 chars`;
         wordCountEl.textContent = `${wordCount} words`;
         lineCountEl.textContent = `${lineCount} lines`;
+        paraCountEl.textContent = `${paraCount} paras`;
         readingTimeEl.textContent = readSecs >= 60 ? `${Math.floor(readSecs / 60)}m ${readSecs % 60}s read` : `${readSecs}s read`;
         hashtagCountEl.textContent = `${hashtagCount} hashtags`;
+        updateLineNumbers(lineCount);
 
         const pct = Math.min(100, (charCount / 3000) * 100);
         charProgressBar.style.width = `${pct}%`;
@@ -1813,7 +2741,170 @@
         redoBtn.disabled = historyIndex >= history.length - 1;
       }
 
+      let versionHistoryTimer = null;
+      let lastSnapshotContent = '';
+      let selectedHistoryEntry = null;
+
+      function updateLineNumbers(lineCount) {
+        if (!userSettings.lineNumbers) return;
+        const count = Math.max(1, lineCount || 1);
+        if (editorLineNumbers.childElementCount !== count) {
+          editorLineNumbers.innerHTML = Array.from({ length: count }, (_, idx) => `<div>${idx + 1}</div>`).join('');
+        }
+        editorLineNumbers.scrollTop = inputText.scrollTop;
+      }
+
+      function applyDisplaySettings() {
+        const fontSize = Math.max(12, Math.min(28, parseInt(userSettings.fontSize, 10) || 15));
+        const lineHeight = Math.max(1.2, Math.min(2.6, parseFloat(userSettings.lineHeight) || 1.6));
+        const dir = userSettings.textDirection || 'auto';
+        const wrap = userSettings.wordWrap !== false;
+        const showNums = Boolean(userSettings.lineNumbers);
+        const useUrduFont = userSettings.urduFont !== false;
+
+        const fontStack = useUrduFont
+          ? "'Inter', Calibri, system-ui, -apple-system, 'Noto Nastaliq Urdu', serif"
+          : "'Inter', Calibri, system-ui, -apple-system, sans-serif";
+
+        inputText.style.fontSize = `${fontSize}px`;
+        inputText.style.lineHeight = String(lineHeight);
+        inputText.style.fontFamily = fontStack;
+        inputText.style.whiteSpace = wrap ? 'pre-wrap' : 'pre';
+        inputText.style.overflowX = wrap ? 'hidden' : 'auto';
+        inputText.dir = dir;
+
+        editorLineNumbers.style.fontSize = `${Math.max(11, fontSize - 2)}px`;
+        editorLineNumbers.style.lineHeight = String(lineHeight);
+        editorLineNumbers.classList.toggle('hidden', !showNums);
+        if (showNums) {
+          updateLineNumbers(inputText.value ? inputText.value.split(/\r\n|\n/).length : 1);
+        }
+
+        [outputPreviewFeed, outputPreviewRaw, outputPreviewMarkdown].forEach((el) => {
+          el.style.fontSize = `${fontSize}px`;
+          el.style.fontFamily = fontStack;
+        });
+
+        const dirLabels = { auto: 'Auto', rtl: 'RTL', ltr: 'LTR' };
+        dirToggleLabel.textContent = dirLabels[dir] || 'Auto';
+      }
+
+      async function refreshHistoryBadge() {
+        try {
+          const total = await VersionHistoryDB.count();
+          historyCountBadge.textContent = String(total);
+          const totalLabel = document.getElementById('history-total-label');
+          if (totalLabel) totalLabel.textContent = `(${total})`;
+        } catch (_) {}
+      }
+
+      async function saveVersionSnapshot(force = false) {
+        const content = inputText.value;
+        if (!content.trim()) return;
+        if (!force && content === lastSnapshotContent) return;
+        const firstLine = stripAllFormatting(content.split(/\r?\n/).find((l) => l.trim()) || 'Untitled Snapshot').slice(0, 60);
+        const wordCount = content.trim() ? content.trim().split(/\s+/).filter(Boolean).length : 0;
+        try {
+          await VersionHistoryDB.save({
+            title: firstLine || 'Untitled Snapshot',
+            content,
+            wordCount,
+            charCount: content.length,
+            direction: userSettings.textDirection || 'auto',
+          });
+          lastSnapshotContent = content;
+          await refreshHistoryBadge();
+        } catch (_) {}
+      }
+
+      async function renderVersionHistory() {
+        const listEl = document.getElementById('history-list');
+        const query = document.getElementById('history-search-input').value.trim().toLowerCase();
+        try {
+          const all = await VersionHistoryDB.getAll(200);
+          const filtered = query
+            ? all.filter((v) => (v.title || '').toLowerCase().includes(query) || (v.content || '').toLowerCase().includes(query))
+            : all;
+          await refreshHistoryBadge();
+
+          if (filtered.length === 0) {
+            listEl.innerHTML = '<p class="text-xs text-slate-400 italic text-center py-8">No saved snapshots found.</p>';
+            return;
+          }
+
+          listEl.innerHTML = filtered
+            .map(
+              (entry) => `
+            <div class="history-entry-item p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:border-linkedin-500 cursor-pointer transition" data-id="${entry.id}">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs font-bold truncate">${escapeHtml(entry.title || 'Untitled')}</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">${new Date(entry.timestamp).toLocaleString()} • ${entry.wordCount} words</div>
+                </div>
+                <button type="button" class="history-delete-btn tool-btn text-rose-500" data-id="${entry.id}" title="Delete Snapshot"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>`
+            )
+            .join('');
+          refreshIcons();
+
+          listEl.querySelectorAll('.history-entry-item').forEach((card) => {
+            card.addEventListener('click', (e) => {
+              if (e.target.closest('.history-delete-btn')) return;
+              const id = Number(card.dataset.id);
+              const found = filtered.find((x) => x.id === id);
+              if (!found) return;
+              selectedHistoryEntry = found;
+              document.getElementById('history-preview-box').textContent = found.content;
+              document.getElementById('history-restore-selected-btn').classList.remove('hidden');
+            });
+          });
+
+          listEl.querySelectorAll('.history-delete-btn').forEach((btn) => {
+            btn.addEventListener('click', async (e) => {
+              e.stopPropagation();
+              await VersionHistoryDB.deleteById(btn.dataset.id);
+              if (selectedHistoryEntry && String(selectedHistoryEntry.id) === btn.dataset.id) {
+                selectedHistoryEntry = null;
+                document.getElementById('history-preview-box').textContent = 'Select a snapshot on the left to preview it.';
+                document.getElementById('history-restore-selected-btn').classList.add('hidden');
+              }
+              renderVersionHistory();
+            });
+          });
+        } catch (_) {
+          listEl.innerHTML = '<p class="text-xs text-rose-500 text-center py-6">IndexedDB history is unavailable in this browser context.</p>';
+        }
+      }
+
+      function scheduleVersionSnapshot() {
+        clearTimeout(versionHistoryTimer);
+        versionHistoryTimer = setTimeout(() => {
+          saveVersionSnapshot(false);
+        }, 30000);
+      }
+
+      async function loadContentFromUrl(url) {
+        if (!url) return;
+        try {
+          const resp = await fetch(url);
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const text = await resp.text();
+          inputText.value = text;
+          loadedDraftId = null;
+          Storage.remove('linkedinFormatterLoadedDraftId');
+          Storage.set('linkedinFormatter_wip', text);
+          updateDraftUIState();
+          updateOutput();
+          pushHistory(text, true);
+          showToast('Loaded document from URL', 'success');
+        } catch (err) {
+          showToast(`Failed to load URL: ${err.message}`, 'error');
+        }
+      }
+
       function triggerAutosave() {
+        scheduleVersionSnapshot();
         clearTimeout(autosaveTimeout);
         const freq = Math.max(3, parseInt(userSettings.autosaveFrequency, 10) || 5);
         autosaveTimeout = setTimeout(() => {
@@ -1903,6 +2994,12 @@
           pushHistory(inputText.value, true);
           return;
         }
+        if (format === 'table') {
+          insertTextAtCursor('\n| Header 1 | Header 2 |\n| --- | --- |\n| Cell 1 | Cell 2 |\n');
+          updateOutput();
+          pushHistory(inputText.value, true);
+          return;
+        }
 
         const placeholders = {
           bold: 'bold text',
@@ -1914,10 +3011,14 @@
           script: 'script text',
           h1: 'Main Heading',
           h2: 'Section Heading',
+          h3: 'Subsection Heading',
           quote: 'Inspiring quote',
           bullet: 'List item',
           number: 'First item',
           checklist: 'Completed item',
+          codeblock: 'console.log("Hello");',
+          link: 'Link text',
+          image: 'Image description',
         };
         const text = selected || placeholders[format] || 'text';
         let replacement = text;
@@ -1932,10 +3033,14 @@
           case 'script': replacement = `~${text}~`; break;
           case 'h1': replacement = text.split('\n').map((l) => `# ${l}`).join('\n'); break;
           case 'h2': replacement = text.split('\n').map((l) => `## ${l}`).join('\n'); break;
+          case 'h3': replacement = text.split('\n').map((l) => `### ${l}`).join('\n'); break;
           case 'quote': replacement = text.split('\n').map((l) => `> ${l}`).join('\n'); break;
           case 'bullet': replacement = text.split('\n').map((l) => `- ${l}`).join('\n'); break;
           case 'number': replacement = text.split('\n').map((l, i) => `${i + 1}. ${l}`).join('\n'); break;
           case 'checklist': replacement = text.split('\n').map((l) => `- [x] ${l}`).join('\n'); break;
+          case 'codeblock': replacement = `\n\`\`\`\n${text}\n\`\`\`\n`; break;
+          case 'link': replacement = `[${text}](https://example.com)`; break;
+          case 'image': replacement = `![${text}](https://example.com/image.png)`; break;
         }
 
         inputText.setRangeText(replacement, start, end, 'select');
@@ -2482,10 +3587,94 @@
             });
             document.getElementById('preview-feed-wrapper').classList.toggle('hidden', activePreviewTab !== 'feed');
             document.getElementById('preview-raw-wrapper').classList.toggle('hidden', activePreviewTab !== 'raw');
+            document.getElementById('preview-markdown-wrapper').classList.toggle('hidden', activePreviewTab !== 'markdown');
             document.getElementById('preview-carousel-wrapper').classList.toggle('hidden', activePreviewTab !== 'carousel');
             document.getElementById('device-toggle-group').classList.toggle('hidden', activePreviewTab !== 'feed');
+            document.getElementById('markdown-preview-actions').classList.toggle('hidden', activePreviewTab !== 'markdown');
             if (activePreviewTab === 'carousel') renderCarouselSlides(formatText(inputText.value));
           });
+        });
+
+        let syncingScroll = false;
+        inputText.addEventListener('scroll', () => {
+          if (userSettings.lineNumbers) {
+            editorLineNumbers.scrollTop = inputText.scrollTop;
+          }
+          if (!userSettings.scrollSync || syncingScroll) return;
+          if (inputText.scrollHeight <= inputText.clientHeight) return;
+          syncingScroll = true;
+          const ratio = inputText.scrollTop / (inputText.scrollHeight - inputText.clientHeight);
+          previewViewport.scrollTop = ratio * Math.max(0, previewViewport.scrollHeight - previewViewport.clientHeight);
+          setTimeout(() => { syncingScroll = false; }, 40);
+        });
+
+        previewViewport.addEventListener('scroll', () => {
+          if (!userSettings.scrollSync || syncingScroll) return;
+          if (previewViewport.scrollHeight <= previewViewport.clientHeight) return;
+          syncingScroll = true;
+          const ratio = previewViewport.scrollTop / (previewViewport.scrollHeight - previewViewport.clientHeight);
+          inputText.scrollTop = ratio * Math.max(0, inputText.scrollHeight - inputText.clientHeight);
+          if (userSettings.lineNumbers) editorLineNumbers.scrollTop = inputText.scrollTop;
+          setTimeout(() => { syncingScroll = false; }, 40);
+        });
+
+        const workspaceLeft = document.getElementById('workspace-left');
+        const workspaceGrid = document.getElementById('workspace-grid');
+        const workspaceSplitter = document.getElementById('workspace-splitter');
+        const applySplitWidth = (pct) => {
+          if (window.innerWidth >= 1024 && pct) {
+            workspaceLeft.style.width = `${pct}%`;
+          } else {
+            workspaceLeft.style.width = '';
+          }
+        };
+        const savedSplitPct = parseFloat(Storage.get('linkedinFormatterSplitPct', '58'));
+        if (!isNaN(savedSplitPct)) applySplitWidth(Math.max(30, Math.min(75, savedSplitPct)));
+        window.addEventListener('resize', () => {
+          const pct = parseFloat(Storage.get('linkedinFormatterSplitPct', '58'));
+          applySplitWidth(isNaN(pct) ? 58 : Math.max(30, Math.min(75, pct)));
+        });
+        workspaceSplitter.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          const onMove = (ev) => {
+            const rect = workspaceGrid.getBoundingClientRect();
+            const pct = Math.max(30, Math.min(75, ((ev.clientX - rect.left) / rect.width) * 100));
+            workspaceLeft.style.width = `${pct.toFixed(2)}%`;
+            Storage.set('linkedinFormatterSplitPct', pct.toFixed(2));
+          };
+          const onUp = () => {
+            document.removeEventListener('mousemove', onMove);
+            document.removeEventListener('mouseup', onUp);
+          };
+          document.addEventListener('mousemove', onMove);
+          document.addEventListener('mouseup', onUp);
+        });
+
+        dirToggleBtn.addEventListener('click', () => {
+          const order = ['auto', 'rtl', 'ltr'];
+          const current = userSettings.textDirection || 'auto';
+          const next = order[(order.indexOf(current) + 1) % order.length];
+          userSettings.textDirection = next;
+          Storage.setJSON('linkedinFormatterSettings', userSettings);
+          applyDisplaySettings();
+          updateOutput();
+          showToast(`Direction: ${next.toUpperCase()}`, 'info');
+        });
+
+        const openOppDirModal = () => {
+          const sel = inputText.value.substring(inputText.selectionStart, inputText.selectionEnd);
+          document.getElementById('opp-dir-textarea').value = sel || '';
+          openModal(document.getElementById('opp-dir-modal'));
+          document.getElementById('opp-dir-textarea').focus();
+        };
+        document.getElementById('opp-dir-btn').addEventListener('click', openOppDirModal);
+        document.getElementById('insert-opp-dir-btn').addEventListener('click', () => {
+          const text = document.getElementById('opp-dir-textarea').value;
+          insertTextAtCursor(`\n,,,\n${text}\n,,,\n`);
+          closeModal(document.getElementById('opp-dir-modal'));
+          updateOutput();
+          pushHistory(inputText.value, true);
+          triggerAutosave();
         });
 
         document.querySelectorAll('.device-btn').forEach((btn) => {
@@ -2918,20 +4107,57 @@
           showToast('Exported .md file', 'success');
         });
 
+        const openHtmlModal = () => {
+          document.getElementById('html-output-textarea').value = buildStandaloneHtmlDoc(inputText.value);
+          openModal(document.getElementById('html-output-modal'));
+        };
+
+        document.getElementById('export-html-btn').addEventListener('click', () => {
+          if (!inputText.value.trim()) { showToast('Nothing to export.', 'warning'); return; }
+          exportDownloadFile(buildStandaloneHtmlDoc(inputText.value), `linkedin-post-${new Date().toISOString().slice(0, 10)}.html`, 'text/html;charset=utf-8');
+          showToast('Exported .html file', 'success');
+        });
+
+        document.getElementById('open-html-modal-btn').addEventListener('click', openHtmlModal);
+        document.getElementById('view-html-btn').addEventListener('click', openHtmlModal);
+        document.getElementById('copy-markdown-html-btn').addEventListener('click', async () => {
+          const html = renderMarkdownToHtml(inputText.value);
+          if (!html) { showToast('Nothing to copy.', 'warning'); return; }
+          const ok = await copyToClipboard(html);
+          if (ok) showToast('Rendered HTML copied!', 'success');
+        });
+        document.getElementById('html-modal-copy-btn').addEventListener('click', async () => {
+          const ok = await copyToClipboard(document.getElementById('html-output-textarea').value);
+          if (ok) showToast('HTML copied to clipboard!', 'success');
+        });
+        document.getElementById('html-modal-download-btn').addEventListener('click', () => {
+          exportDownloadFile(document.getElementById('html-output-textarea').value, `linkedin-post-${new Date().toISOString().slice(0, 10)}.html`, 'text/html;charset=utf-8');
+          showToast('Exported .html file', 'success');
+        });
+
+        const printPreview = () => {
+          if (!inputText.value.trim()) { showToast('Nothing to print.', 'warning'); return; }
+          window.print();
+        };
+        document.getElementById('print-pdf-btn').addEventListener('click', printPreview);
+        document.getElementById('preview-print-btn').addEventListener('click', printPreview);
+
         document.getElementById('export-png-btn').addEventListener('click', async () => {
           const formatted = formatText(inputText.value);
           if (!formatted) { showToast('Nothing to export as image.', 'warning'); return; }
           if (typeof window.html2canvas === 'undefined') { showToast('Image export library unavailable.', 'error'); return; }
           const wasExpanded = isFeedExpanded;
           const prevTab = activePreviewTab;
-          if (prevTab !== 'feed') {
+          const targetEl = prevTab === 'markdown'
+            ? document.getElementById('output-preview-markdown')
+            : document.getElementById('linkedin-card-capture');
+          if (prevTab !== 'feed' && prevTab !== 'markdown') {
             document.querySelector('.preview-tab[data-view="feed"]').click();
           }
           isFeedExpanded = true;
           updateOutput();
           try {
-            const card = document.getElementById('linkedin-card-capture');
-            const canvas = await window.html2canvas(card, {
+            const canvas = await window.html2canvas(targetEl, {
               scale: 2.5,
               useCORS: true,
               backgroundColor: document.documentElement.classList.contains('dark') ? '#0f172a' : '#ffffff',
@@ -2941,7 +4167,7 @@
             link.download = `${sanitizeFilename(stripAllFormatting(firstLine)).slice(0, 35)}-${new Date().toISOString().slice(0, 10)}.png`;
             link.href = canvas.toDataURL('image/png');
             link.click();
-            showToast('Exported post card PNG', 'success');
+            showToast('Exported preview PNG', 'success');
           } finally {
             isFeedExpanded = wasExpanded;
             updateOutput();
@@ -2973,6 +4199,126 @@
           };
           reader.readAsText(file);
           e.target.value = '';
+        });
+
+        document.getElementById('open-url-btn').addEventListener('click', () => {
+          document.getElementById('open-url-input').value = '';
+          openModal(document.getElementById('open-url-modal'));
+          document.getElementById('open-url-input').focus();
+        });
+        document.getElementById('open-url-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const url = document.getElementById('open-url-input').value.trim();
+          closeModal(document.getElementById('open-url-modal'));
+          await loadContentFromUrl(url);
+        });
+
+        let dragDepth = 0;
+        document.addEventListener('dragenter', (e) => {
+          if (e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files')) {
+            e.preventDefault();
+            dragDepth++;
+            document.body.classList.add('drag-active');
+          }
+        });
+        document.addEventListener('dragover', (e) => {
+          if (e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files')) {
+            e.preventDefault();
+          }
+        });
+        document.addEventListener('dragleave', () => {
+          dragDepth = Math.max(0, dragDepth - 1);
+          if (dragDepth === 0) document.body.classList.remove('drag-active');
+        });
+        document.addEventListener('drop', (e) => {
+          dragDepth = 0;
+          document.body.classList.remove('drag-active');
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (!file) return;
+          e.preventDefault();
+          if (file.name.toLowerCase().endsWith('.json')) {
+            showToast('Use Restore or History Import for .json files', 'info');
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            inputText.value = ev.target.result || '';
+            loadedDraftId = null;
+            Storage.remove('linkedinFormatterLoadedDraftId');
+            updateDraftUIState();
+            updateOutput();
+            pushHistory(inputText.value, true);
+            triggerAutosave();
+            showToast(`Loaded "${file.name}"`, 'success');
+          };
+          reader.readAsText(file);
+        });
+
+        document.getElementById('history-btn').addEventListener('click', () => {
+          selectedHistoryEntry = null;
+          document.getElementById('history-preview-box').textContent = 'Select a snapshot on the left to preview it.';
+          document.getElementById('history-restore-selected-btn').classList.add('hidden');
+          renderVersionHistory();
+          openModal(document.getElementById('history-modal'));
+        });
+        document.getElementById('history-search-input').addEventListener('input', renderVersionHistory);
+        document.getElementById('history-save-now-btn').addEventListener('click', async () => {
+          await saveVersionSnapshot(true);
+          renderVersionHistory();
+          showToast('Version snapshot saved!', 'success');
+        });
+        document.getElementById('history-restore-selected-btn').addEventListener('click', async () => {
+          if (!selectedHistoryEntry) return;
+          if (inputText.value.trim()) {
+            const ok = await showConfirm('Restore Snapshot?', 'Replace your current editor text with this historical snapshot?', 'Restore', false);
+            if (!ok) return;
+          }
+          inputText.value = selectedHistoryEntry.content || '';
+          updateOutput();
+          pushHistory(inputText.value, true);
+          triggerAutosave();
+          closeModal(document.getElementById('history-modal'));
+          showToast('Version restored!', 'success');
+        });
+        document.getElementById('history-export-btn').addEventListener('click', async () => {
+          const entries = await VersionHistoryDB.getAll(10000);
+          exportDownloadFile(JSON.stringify({ version: 1, exportedAt: Date.now(), entries }, null, 2), `linkedin-history-${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
+          showToast(`Exported ${entries.length} snapshot(s)`, 'success');
+        });
+        document.getElementById('history-import-btn').addEventListener('click', () => document.getElementById('history-import-file').click());
+        document.getElementById('history-import-file').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = async (ev) => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              if (!parsed || !Array.isArray(parsed.entries)) throw new Error('Invalid');
+              for (const item of parsed.entries) {
+                await VersionHistoryDB.save(item);
+              }
+              renderVersionHistory();
+              showToast(`Imported ${parsed.entries.length} snapshot(s)`, 'success');
+            } catch (_) {
+              showToast('Invalid history JSON file.', 'error');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+        document.getElementById('history-clear-btn').addEventListener('click', async () => {
+          const ok = await showConfirm('Clear Version History?', 'Delete all saved snapshots in IndexedDB?', 'Clear All', true);
+          if (!ok) return;
+          await VersionHistoryDB.clearAll();
+          selectedHistoryEntry = null;
+          document.getElementById('history-preview-box').textContent = 'Select a snapshot on the left to preview it.';
+          document.getElementById('history-restore-selected-btn').classList.add('hidden');
+          renderVersionHistory();
+          showToast('Version history cleared', 'info');
+        });
+
+        document.getElementById('markdown-help-btn').addEventListener('click', () => {
+          openModal(document.getElementById('markdown-help-modal'));
         });
 
         // Full Workspace Backup & Restore
@@ -3028,6 +4374,7 @@
                 userSettings = { ...DEFAULT_SETTINGS, ...data.settings };
                 Storage.setJSON('linkedinFormatterSettings', userSettings);
                 applyProfilePreview();
+                applyDisplaySettings();
               }
               if (typeof data.wip === 'string') {
                 inputText.value = data.wip;
@@ -3294,12 +4641,21 @@
           document.getElementById('autosave-frequency').value = userSettings.autosaveFrequency || 5;
           document.getElementById('read-more-threshold').value = userSettings.readMoreThreshold || 210;
           document.getElementById('setting-replace-emdash').checked = Boolean(userSettings.replaceEmDash);
+          document.getElementById('setting-font-size').value = userSettings.fontSize || 15;
+          document.getElementById('setting-line-height').value = userSettings.lineHeight || 1.6;
+          document.getElementById('setting-text-dir').value = userSettings.textDirection || 'auto';
+          document.getElementById('setting-word-wrap').checked = userSettings.wordWrap !== false;
+          document.getElementById('setting-line-numbers').checked = Boolean(userSettings.lineNumbers);
+          document.getElementById('setting-scroll-sync').checked = userSettings.scrollSync !== false;
+          document.getElementById('setting-urdu-font').checked = userSettings.urduFont !== false;
           openModal(document.getElementById('settings-modal'));
         });
 
         document.getElementById('save-settings-btn').addEventListener('click', () => {
           const freq = parseInt(document.getElementById('autosave-frequency').value, 10);
           const threshold = parseInt(document.getElementById('read-more-threshold').value, 10);
+          const fontSize = Math.max(12, Math.min(28, parseInt(document.getElementById('setting-font-size').value, 10) || 15));
+          const lineHeight = Math.max(1.2, Math.min(2.6, parseFloat(document.getElementById('setting-line-height').value) || 1.6));
           if (isNaN(freq) || freq < 3) { showToast('Autosave frequency must be at least 3 seconds.', 'warning'); return; }
           if (isNaN(threshold) || threshold < 50) { showToast('"See More" threshold must be at least 50 chars.', 'warning'); return; }
 
@@ -3309,9 +4665,17 @@
             autosaveFrequency: freq,
             readMoreThreshold: threshold,
             replaceEmDash: document.getElementById('setting-replace-emdash').checked,
+            fontSize,
+            lineHeight,
+            textDirection: document.getElementById('setting-text-dir').value || 'auto',
+            wordWrap: document.getElementById('setting-word-wrap').checked,
+            lineNumbers: document.getElementById('setting-line-numbers').checked,
+            scrollSync: document.getElementById('setting-scroll-sync').checked,
+            urduFont: document.getElementById('setting-urdu-font').checked,
           };
           Storage.setJSON('linkedinFormatterSettings', userSettings);
           applyProfilePreview();
+          applyDisplaySettings();
           updateOutput();
           closeModal(document.getElementById('settings-modal'));
           showToast('Settings saved!', 'success');
@@ -3331,6 +4695,7 @@
           inputText.value = '';
           symbolModeBtn.classList.remove('tool-btn-active');
           applyProfilePreview();
+          applyDisplaySettings();
           updateDraftUIState();
           updateOutput();
           pushHistory('', true);
@@ -3341,6 +4706,293 @@
         // Shortcuts Modal
         document.getElementById('shortcuts-btn').addEventListener('click', () => {
           openModal(document.getElementById('shortcuts-modal'));
+        });
+
+        let cachedPuterModels = null;
+        let isAiRunning = false;
+
+        async function ensurePuterLoaded() {
+          if (window.puter && window.puter.ai && typeof window.puter.ai.chat === 'function') {
+            return window.puter;
+          }
+          await new Promise((resolve, reject) => {
+            const existing = document.querySelector('script[src*="js.puter.com"]');
+            if (existing) {
+              const check = setInterval(() => {
+                if (window.puter && window.puter.ai) {
+                  clearInterval(check);
+                  resolve();
+                }
+              }, 100);
+              setTimeout(() => {
+                clearInterval(check);
+                if (window.puter && window.puter.ai) resolve();
+                else reject(new Error('Puter.js could not load. Check your internet connection.'));
+              }, 8000);
+              return;
+            }
+            const s = document.createElement('script');
+            s.src = 'https://js.puter.com/v2/';
+            s.onload = () => resolve();
+            s.onerror = () => reject(new Error('Failed to load Puter.js SDK.'));
+            document.head.appendChild(s);
+          });
+          return window.puter;
+        }
+
+        function extractPuterText(response) {
+          if (typeof response === 'string') return response;
+          const content = response && response.message ? response.message.content : (response && response.text ? response.text : '');
+          if (typeof content === 'string') return content;
+          if (Array.isArray(content)) {
+            return content.map((part) => (typeof part === 'string' ? part : part.text || '')).join('');
+          }
+          return String(content || '');
+        }
+
+        function getScoreBadgeClass(score) {
+          if (score >= 80) return 'text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300';
+          if (score >= 50) return 'text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300';
+          return 'text-xs font-bold px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300';
+        }
+
+        function renderAiDiagnostics(raw, prefix) {
+          const formatted = formatText(raw);
+          const hashtags = (raw.match(/#[\p{L}\p{N}_]+/gu) || []).length;
+          const res = evaluatePostQuality(raw, formatted, hashtags);
+          const badgeEl = document.getElementById(`ai-${prefix}-score-badge`);
+          const metaEl = document.getElementById(`ai-${prefix}-meta`);
+          const listEl = document.getElementById(prefix === 'before' ? 'ai-before-issues-list' : 'ai-after-checks');
+
+          if (badgeEl) {
+            badgeEl.textContent = `${res.score} / 100`;
+            badgeEl.className = getScoreBadgeClass(res.score);
+            badgeEl.classList.remove('hidden');
+          }
+          if (metaEl) {
+            metaEl.textContent = `${res.len.toLocaleString()} / 3,000 chars • ${res.hashtagCount} hashtags • Hook: ${res.firstLineLen} chars`;
+          }
+          if (listEl) {
+            if (!raw.trim()) {
+              listEl.innerHTML = '';
+            } else if (prefix === 'before') {
+              listEl.innerHTML = res.issues.length === 0
+                ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 font-semibold">All Quality Coach checks pass!</span>'
+                : res.issues.map((c) => `<span class="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 font-medium">${escapeHtml(c.label)}</span>`).join('');
+            } else {
+              listEl.innerHTML = res.checks.map((c) => `<span class="px-2 py-0.5 rounded-full ${c.ok ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300' : 'bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300'} font-medium">${c.ok ? '✓' : '✕'} ${escapeHtml(c.label)}</span>`).join('');
+            }
+          }
+          return res;
+        }
+
+        async function loadPuterModelOptions() {
+          const select = document.getElementById('ai-model-select');
+          const savedModel = Storage.get('linkedinFormatterAiModel', 'auto');
+          if (cachedPuterModels) {
+            select.value = Array.from(select.options).some((o) => o.value === savedModel) ? savedModel : 'auto';
+            return;
+          }
+          try {
+            const puter = await ensurePuterLoaded();
+            if (!puter || !puter.ai || typeof puter.ai.listModels !== 'function') return;
+            const models = await puter.ai.listModels();
+            if (!Array.isArray(models) || models.length === 0) return;
+
+            const scored = models
+              .map((m) => {
+                const id = m.puterId || m.id || '';
+                const name = m.name || id;
+                const inCost = Number(m.cost && m.cost.input);
+                const outCost = Number(m.cost && m.cost.output);
+                const isFree = id.includes(':free') || (inCost === 0 && outCost === 0);
+                const totalCost = (isNaN(inCost) ? 9999 : inCost) + (isNaN(outCost) ? 9999 : outCost);
+                return { id, name, isFree, totalCost };
+              })
+              .filter((m) => m.id)
+              .sort((a, b) => {
+                if (a.isFree !== b.isFree) return a.isFree ? -1 : 1;
+                return a.totalCost - b.totalCost;
+              });
+
+            const preferredDefaults = [
+              { id: 'auto', label: 'Auto (Best Free / Ultra-Cheap)' },
+              { id: 'gpt-5.4-nano', label: 'gpt-5.4-nano (Default Ultra-Cheap)' },
+              { id: 'gpt-4o-mini', label: 'gpt-4o-mini (Fast & Cheap)' },
+            ];
+            const seen = new Set(preferredDefaults.map((p) => p.id));
+            const topModels = scored.filter((m) => !seen.has(m.id)).slice(0, 20);
+            cachedPuterModels = scored;
+
+            select.innerHTML =
+              preferredDefaults.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.label)}</option>`).join('') +
+              topModels
+                .map((m) => {
+                  const tag = m.isFree ? 'FREE' : 'Low-Cost';
+                  return `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)} (${tag})</option>`;
+                })
+                .join('');
+
+            if (Array.from(select.options).some((o) => o.value === savedModel)) {
+              select.value = savedModel;
+            }
+          } catch (_) {}
+        }
+
+        function openAiRewriteModal(defaultMode = 'fix_coach') {
+          if (!inputText.value.trim()) {
+            showToast('Write or paste a post first before rewriting.', 'warning');
+            return;
+          }
+          document.getElementById('ai-rewrite-mode').value = defaultMode;
+          document.getElementById('ai-fix-all-issues').checked = true;
+          document.getElementById('ai-output-text').value = '';
+          document.getElementById('ai-after-score-badge').classList.add('hidden');
+          document.getElementById('ai-after-meta').textContent = '';
+          document.getElementById('ai-after-checks').innerHTML = '';
+          document.getElementById('ai-status-msg').textContent = 'Ready. Runs directly in your browser via Puter.js (no API key needed).';
+          renderAiDiagnostics(inputText.value, 'before');
+          openModal(document.getElementById('ai-rewrite-modal'));
+          loadPuterModelOptions();
+        }
+
+        document.getElementById('ai-rewrite-btn').addEventListener('click', () => openAiRewriteModal('fix_coach'));
+        document.getElementById('ai-fix-coach-btn').addEventListener('click', () => openAiRewriteModal('fix_coach'));
+        document.getElementById('ai-model-select').addEventListener('change', (e) => {
+          Storage.set('linkedinFormatterAiModel', e.target.value);
+        });
+        document.getElementById('ai-output-text').addEventListener('input', (e) => {
+          if (e.target.value.trim()) renderAiDiagnostics(e.target.value, 'after');
+        });
+
+        document.getElementById('ai-run-btn').addEventListener('click', async () => {
+          if (isAiRunning) return;
+          const raw = inputText.value.trim();
+          if (!raw) {
+            showToast('Nothing to rewrite.', 'warning');
+            return;
+          }
+
+          const runBtn = document.getElementById('ai-run-btn');
+          const statusEl = document.getElementById('ai-status-msg');
+          const outputEl = document.getElementById('ai-output-text');
+          const mode = document.getElementById('ai-rewrite-mode').value;
+          const tone = document.getElementById('ai-rewrite-tone').value;
+          const lang = document.getElementById('ai-rewrite-lang').value;
+          const selectedModel = document.getElementById('ai-model-select').value;
+          const fixAll = document.getElementById('ai-fix-all-issues').checked;
+          const extra = document.getElementById('ai-custom-instructions').value.trim();
+
+          const diag = renderAiDiagnostics(raw, 'before');
+          const modeGoals = {
+            fix_coach: 'Preserve the original message and facts while fixing every Post Quality Coach issue so it scores 100/100.',
+            viral: 'Rewrite for maximum LinkedIn engagement with a scroll-stopping hook, crisp one-line beats, high clarity, and a strong conversation-starter CTA.',
+            professional: 'Rewrite in a polished, authoritative executive LinkedIn style with crisp structure.',
+            shorten: 'Condense and tighten the post to under 1,500 characters while keeping the core insights and punch.',
+            expand: 'Expand rough notes into a well-structured, high-value LinkedIn post with clear takeaways.',
+            bilingual: 'Polish mixed Urdu and English naturally while keeping Urdu/Arabic script accurate and clear.',
+            grammar: 'Fix grammar, spelling, punctuation, and paragraph spacing with minimal wording changes.',
+          };
+
+          const constraints = [];
+          if (fixAll) {
+            diag.issues.forEach((issue) => constraints.push(`- FIX: ${issue.fixHint}`));
+            if (diag.issues.length === 0) {
+              constraints.push('- Keep first line hook 25–140 chars, short scannable paragraphs with blank lines, total length 150–2,200 chars (never over 3,000), 3–5 hashtags at the end, and a closing question or CTA.');
+            }
+          }
+          if (tone !== 'original') constraints.push(`- Tone: ${tone}.`);
+          if (lang !== 'same') constraints.push(`- Output language: ${lang}.`);
+          if (extra) constraints.push(`- User extra instruction: ${extra}`);
+
+          const systemPrompt = [
+            'You are an expert LinkedIn post editor and bilingual English/Urdu copywriter.',
+            'Output ONLY the rewritten post text using Markdown (**bold**, *italic*, bullet lists, > quotes where appropriate).',
+            'Do NOT include any intro, explanation, preamble, or surrounding triple-backtick code fences.',
+            'LinkedIn hard limit is 3,000 characters; optimal target is 150–2,200 characters.',
+          ].join(' ');
+
+          const userPrompt = [
+            `Goal: ${modeGoals[mode] || modeGoals.fix_coach}`,
+            `Current Metrics: ${diag.len} formatted chars, first line is ${diag.firstLineLen} chars, ${diag.hashtagCount} hashtags.`,
+            constraints.length ? `Mandatory Requirements:\n${constraints.join('\n')}` : '',
+            `Original Post:\n"""\n${raw}\n"""`,
+          ].filter(Boolean).join('\n\n');
+
+          isAiRunning = true;
+          runBtn.disabled = true;
+          const origBtnHtml = runBtn.innerHTML;
+          runBtn.innerHTML = '<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i> Rewriting...';
+          refreshIcons();
+          statusEl.textContent = 'Connecting to Puter AI...';
+
+          try {
+            const puter = await ensurePuterLoaded();
+            const freeCandidate = cachedPuterModels && cachedPuterModels.find((m) => m.isFree);
+            const candidates = selectedModel === 'auto'
+              ? [...new Set([freeCandidate && freeCandidate.id, 'gpt-5.4-nano', 'gpt-4o-mini'].filter(Boolean))]
+              : [selectedModel];
+
+            let replyText = '';
+            let usedModel = candidates[0];
+            let lastErr = null;
+
+            for (const modelId of candidates) {
+              try {
+                statusEl.textContent = `Generating with ${modelId}...`;
+                const response = await puter.ai.chat(
+                  [
+                    { role: 'system', content: systemPrompt },
+                    { role: 'user', content: userPrompt },
+                  ],
+                  { model: modelId, normalize: true }
+                );
+                replyText = extractPuterText(response).trim();
+                usedModel = modelId;
+                if (replyText) break;
+              } catch (err) {
+                lastErr = err;
+              }
+            }
+
+            if (!replyText) {
+              throw lastErr || new Error('Empty AI response.');
+            }
+
+            replyText = replyText.replace(/^```[\w-]*\n/, '').replace(/\n```$/, '').trim();
+            outputEl.value = replyText;
+            const afterRes = renderAiDiagnostics(replyText, 'after');
+            statusEl.textContent = `Done with ${usedModel} — Quality Score: ${afterRes.score} / 100`;
+            showToast(`Rewritten with ${usedModel} (${afterRes.score}/100)`, 'success');
+          } catch (err) {
+            const msg = (err && (err.message || err.error || String(err))) || 'AI request failed.';
+            statusEl.textContent = `Error: ${msg}`;
+            showToast(`AI Rewrite failed: ${msg}`, 'error');
+          } finally {
+            isAiRunning = false;
+            runBtn.disabled = false;
+            runBtn.innerHTML = origBtnHtml;
+            refreshIcons();
+          }
+        });
+
+        document.getElementById('ai-copy-result-btn').addEventListener('click', async () => {
+          const val = document.getElementById('ai-output-text').value;
+          if (!val.trim()) { showToast('Generate a rewrite first.', 'warning'); return; }
+          const ok = await copyToClipboard(formatText(val));
+          if (ok) showToast('Formatted rewrite copied!', 'success');
+        });
+
+        document.getElementById('ai-apply-btn').addEventListener('click', async () => {
+          const val = document.getElementById('ai-output-text').value;
+          if (!val.trim()) { showToast('Generate a rewrite first.', 'warning'); return; }
+          await saveVersionSnapshot(true);
+          inputText.value = val;
+          updateOutput();
+          pushHistory(val, true);
+          triggerAutosave();
+          closeModal(document.getElementById('ai-rewrite-modal'));
+          showToast('AI rewrite applied to composer!', 'success');
         });
 
         // Safe Global Keyboard Shortcuts (never hijacks typing uppercase letters!)
@@ -3383,6 +5035,9 @@
           } else if (e.shiftKey && key === 'f') {
             e.preventDefault();
             composerFullscreenBtn.click();
+          } else if (e.shiftKey && key === 'a') {
+            e.preventDefault();
+            openAiRewriteModal('fix_coach');
           } else if (!e.shiftKey && key === ',') {
             e.preventDefault();
             document.getElementById('settings-btn').click();
@@ -3401,12 +5056,38 @@
           } else if (e.shiftKey && key === 'l') {
             e.preventDefault();
             document.getElementById('share-linkedin-btn').click();
+          } else if (e.shiftKey && key === 'o') {
+            e.preventDefault();
+            document.getElementById('opp-dir-btn').click();
+          } else if (!e.shiftKey && key === 'h') {
+            e.preventDefault();
+            openHtmlModal();
+          } else if (!e.shiftKey && key === 'p') {
+            e.preventDefault();
+            printPreview();
           }
         });
       }
 
       // ---------- Initialize ----------
       function init() {
+        const searchStr = window.location.search || (window.location.hash.includes('?') ? window.location.hash.slice(window.location.hash.indexOf('?')) : '');
+        const urlParams = new URLSearchParams(searchStr);
+        const paramTheme = urlParams.get('theme') || urlParams.get('nightMode');
+        const paramDir = urlParams.get('dir');
+        const paramSrc = urlParams.get('src');
+
+        if (paramTheme === 'dark' || paramTheme === 'night' || paramTheme === 'true') {
+          Storage.set('theme', 'dark');
+        } else if (paramTheme === 'light' || paramTheme === 'day' || paramTheme === 'false') {
+          Storage.set('theme', 'light');
+        }
+
+        if (paramDir === 'rtl' || paramDir === 'ltr' || paramDir === 'auto') {
+          userSettings.textDirection = paramDir;
+          Storage.setJSON('linkedinFormatterSettings', userSettings);
+        }
+
         // Light-first theme unless user explicitly chose dark
         const savedTheme = Storage.get('theme', 'light');
         if (savedTheme === 'dark') {
@@ -3419,6 +5100,7 @@
 
         symbolModeBtn.classList.toggle('tool-btn-active', isSymbolModeActive);
         applyProfilePreview();
+        applyDisplaySettings();
 
         // Restore work-in-progress or show rich sample starter post on first visit
         const wip = Storage.get('linkedinFormatter_wip', null);
@@ -3442,7 +5124,12 @@
         updateDraftUIState();
         updateUndoRedoButtons();
         updateOutput();
+        refreshHistoryBadge();
         refreshIcons();
+
+        if (paramSrc) {
+          loadContentFromUrl(paramSrc);
+        }
       }
 
       document.addEventListener('DOMContentLoaded', init);

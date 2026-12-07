@@ -188,6 +188,7 @@ if (workbox) {{
 
     workbox.routing.registerRoute(
         ({{url}}) => url.origin === 'https://storage.googleapis.com' ||
+                   url.hostname === 'js.puter.com' ||
                    url.hostname === 'unpkg.com' ||
                    url.hostname === 'cdn.jsdelivr.net' ||
                    url.hostname === 'cdnjs.cloudflare.com' ||
@@ -241,7 +242,7 @@ def update_html_files(html_files):
                 inject_block = '\n  '.join(head_injections)
                 updated = re.sub(r'(</head>)', f'  {inject_block}\n\\1', updated, count=1, flags=re.IGNORECASE)
 
-            updated = re.sub(r'(</body>)', f'  {sw_script_str}\n\\1', updated, count=1, flags=re.IGNORECASE)
+            updated = re.sub(r'(</body>)(?![\s\S]*</body>)', f'  {sw_script_str}\n\\1', updated, count=1, flags=re.IGNORECASE)
 
             if updated != content:
                 with open(html_path, 'w', encoding='utf-8') as f:

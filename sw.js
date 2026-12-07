@@ -50,7 +50,7 @@ if (workbox) {
     },
     {
         "url": "index.html",
-        "revision": "cd354f48e9ea3c9129c835059af6b457"
+        "revision": "f87ff94484f892e04eaac3d0c23c2232"
     },
     {
         "url": "manifest.json",
@@ -97,6 +97,7 @@ if (workbox) {
 
     workbox.routing.registerRoute(
         ({url}) => url.origin === 'https://storage.googleapis.com' ||
+                   url.hostname === 'js.puter.com' ||
                    url.hostname === 'unpkg.com' ||
                    url.hostname === 'cdn.jsdelivr.net' ||
                    url.hostname === 'cdnjs.cloudflare.com' ||
