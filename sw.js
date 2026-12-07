@@ -3,6 +3,12 @@ importScripts('https://storage.googleapis.com/workbox-cdn/releases/7.0.0/workbox
 
 if (workbox) {
     console.log(`Workbox is loaded.`);
+
+    self.addEventListener('install', () => {
+      self.skipWaiting();
+    });
+
+    workbox.core.clientsClaim();
     
     self.addEventListener('message', (event) => {
       if (event.data && event.data.type === 'SKIP_WAITING') {
@@ -49,10 +55,6 @@ if (workbox) {
         "revision": "7cbcf8be98d3ce63133537d07504db0f"
     },
     {
-        "url": "index.html",
-        "revision": "f87ff94484f892e04eaac3d0c23c2232"
-    },
-    {
         "url": "manifest.json",
         "revision": "388cd45047e56f474a8e63245c0c2b8d"
     },
@@ -78,9 +80,17 @@ if (workbox) {
     },
     {
         "url": "assets/js/pwa-register.js",
-        "revision": "9ffe219db9e4095ca6e1c998c569b16f"
+        "revision": "f4d1801c57591558ecc10692f77dfde6"
     }
 ]);
+
+    workbox.routing.registerRoute(
+        ({request}) => request.mode === 'navigate' || request.destination === 'document',
+        new workbox.strategies.NetworkFirst({
+            cacheName: 'pages-cache',
+            networkTimeoutSeconds: 3,
+        })
+    );
 
     workbox.routing.registerRoute(
         ({request}) => request.destination === 'style' || request.destination === 'script',

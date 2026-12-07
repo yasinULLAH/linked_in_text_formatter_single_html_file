@@ -3,14 +3,16 @@
 import { Workbox } from 'https://storage.googleapis.com/workbox-cdn/releases/7.0.0/workbox-window.prod.mjs';
 
 const swUrl = new URL('../../sw.js', import.meta.url).href;
-const wb = new Workbox(swUrl);
+const wb = new Workbox(swUrl, { updateViaCache: 'none' });
 
 wb.addEventListener('waiting', () => {
     wb.messageSW({ type: 'SKIP_WAITING' });
 });
 
-wb.addEventListener('controlling', () => {
-    window.location.reload();
+wb.addEventListener('controlling', (event) => {
+    if (event.isUpdate) {
+        window.location.reload();
+    }
 });
 
 wb.register();

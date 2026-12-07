@@ -13,7 +13,7 @@ SOURCE_LOGO_PATH = r"C:\Users\Yasin\Downloads\Yasin Soft\logo.png"
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ICONS_DIR = os.path.join(PROJECT_DIR, "assets", "icons")
 EXCLUDED_DIRS = {"archive", "docs", "data", "scripts", "screenshots"}
-EXCLUDED_FILES = {"sw.js", "build-pwa.pyw", "README.md"}
+EXCLUDED_FILES = {"sw.js", "build-pwa.pyw", "README.md", "index.html"}
 APP_NAME = "My Web App"
 SHORT_NAME = "WebApp"
 APP_DESCRIPTION = "A description of the web application."
@@ -163,6 +163,12 @@ importScripts('https://storage.googleapis.com/workbox-cdn/releases/7.0.0/workbox
 
 if (workbox) {{
     console.log(`Workbox is loaded.`);
+
+    self.addEventListener('install', () => {{
+      self.skipWaiting();
+    }});
+
+    workbox.core.clientsClaim();
     
     self.addEventListener('message', (event) => {{
       if (event.data && event.data.type === 'SKIP_WAITING') {{
@@ -172,6 +178,14 @@ if (workbox) {{
     }});
 
     workbox.precaching.precacheAndRoute({json.dumps(precache_list, indent=4)});
+
+    workbox.routing.registerRoute(
+        ({{request}}) => request.mode === 'navigate' || request.destination === 'document',
+        new workbox.strategies.NetworkFirst({{
+            cacheName: 'pages-cache',
+            networkTimeoutSeconds: 3,
+        }})
+    );
 
     workbox.routing.registerRoute(
         ({{request}}) => request.destination === 'style' || request.destination === 'script',
