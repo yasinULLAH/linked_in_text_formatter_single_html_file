@@ -231,12 +231,22 @@ def update_html_files(html_files):
     print("\n--- 5. Updating HTML Files ---")
     manifest_link_str = '<link rel="manifest" href="manifest.json">'
     favicon_link_str = '<link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">'
-    sw_script_str = '<script src="assets/js/pwa-register.js" type="module"></script>'
+    sw_script_fmt = '<script src="%s" type="module"></script>'
     script_pattern = re.compile(r'\s*<script\b[^>]*>[\s\S]*?</script>', re.IGNORECASE)
     for html_path in html_files:
         try:
             with open(html_path, 'r', encoding='utf-8', errors='ignore') as f:
                 content = f.read()
+
+            # Resolve pwa-register.js relative to this HTML file (supports nested folders)
+            register_file = os.path.join(PROJECT_DIR, "pwa-register.js")
+            register_alt = os.path.join(PROJECT_DIR, "assets", "js", "pwa-register.js")
+            if not os.path.exists(register_file) and os.path.exists(register_alt):
+                register_file = register_alt
+            rel_src = os.path.relpath(register_file, os.path.dirname(os.path.abspath(html_path))).replace("\\", "/")
+            if not rel_src.startswith("."):
+                rel_src = "./" + rel_src
+            sw_script_str = sw_script_fmt % rel_src
 
             def strip_sw_script(match):
                 block = match.group(0)
